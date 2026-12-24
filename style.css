@@ -564,44 +564,87 @@ html.light .bg-dust {
     transform: rotate(155deg) translateX(320px);
   }
 }
-/* light mode: a soft lavender twilight instead of a dark sky, so text stays readable */
+/* light mode: a pastel violet galaxy — shaded at the top, light enough for dark text */
 html.light .space-top {
-  background: linear-gradient(180deg, rgba(108, 74, 182, 0.16) 0%, rgba(142, 117, 185, 0.08) 35%, transparent 80%);
+  background:
+    radial-gradient(60% 40% at 50% 0%, rgba(58, 30, 128, 0.16), transparent 75%),
+    linear-gradient(180deg, rgba(58, 30, 128, 0.3) 0%, rgba(108, 74, 182, 0.2) 20%, rgba(142, 117, 185, 0.1) 48%, transparent 100%);
 }
 html.light .galaxy {
-  opacity: 0.55;
-  animation: none;
+  background:
+    radial-gradient(ellipse 22% 9% at 58% 34%, rgba(255, 255, 255, 0.6), transparent 70%),
+    linear-gradient(
+      200deg,
+      transparent 18%,
+      rgba(76, 60, 190, 0.14) 28%,
+      rgba(108, 74, 182, 0.22) 33%,
+      rgba(195, 147, 239, 0.34) 36%,
+      rgba(142, 117, 185, 0.22) 40%,
+      rgba(76, 60, 190, 0.1) 46%,
+      transparent 56%
+    );
 }
 html.light .stars-far {
-  filter: brightness(0) saturate(100%) invert(33%) sepia(42%) saturate(1500%) hue-rotate(236deg);
-  opacity: 0.35;
+  background-image:
+    radial-gradient(1.2px 1.2px at 12px 18px, rgba(76, 48, 160, 0.55) 50%, transparent 52%),
+    radial-gradient(1.2px 1.2px at 61px 74px, rgba(108, 74, 182, 0.5) 50%, transparent 52%),
+    radial-gradient(1.1px 1.1px at 103px 31px, rgba(76, 48, 160, 0.45) 50%, transparent 52%),
+    radial-gradient(1.3px 1.3px at 38px 121px, rgba(108, 74, 182, 0.55) 50%, transparent 52%),
+    radial-gradient(1.1px 1.1px at 124px 102px, rgba(76, 48, 160, 0.4) 50%, transparent 52%),
+    radial-gradient(1.2px 1.2px at 88px 139px, rgba(108, 74, 182, 0.5) 50%, transparent 52%),
+    radial-gradient(1px 1px at 5px 84px, rgba(76, 48, 160, 0.4) 50%, transparent 52%);
 }
 html.light .nebula.n1 {
-  background: radial-gradient(closest-side, rgba(195, 147, 239, 0.3), transparent);
+  background: radial-gradient(closest-side, rgba(195, 147, 239, 0.42), transparent);
 }
 html.light .nebula.n2 {
-  background: radial-gradient(closest-side, rgba(108, 74, 182, 0.14), transparent);
+  background: radial-gradient(closest-side, rgba(108, 74, 182, 0.24), transparent);
 }
+/* light-mode stars: bigger, deep violet, with a soft white halo so they sparkle on the pale sky */
 html.light .space-top::before,
 html.light .space-top::after {
-  filter: brightness(0) saturate(100%) invert(33%) sepia(42%) saturate(1500%) hue-rotate(236deg);
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.95));
 }
 html.light .space-top::before {
+  background-image:
+    radial-gradient(1.8px 1.8px at 22px 34px, rgba(76, 48, 160, 0.9) 50%, transparent 52%),
+    radial-gradient(1.6px 1.6px at 96px 148px, rgba(108, 74, 182, 0.85) 50%, transparent 52%),
+    radial-gradient(2.2px 2.2px at 171px 62px, rgba(76, 48, 160, 0.9) 50%, transparent 52%),
+    radial-gradient(1.6px 1.6px at 208px 196px, rgba(108, 74, 182, 0.75) 50%, transparent 52%),
+    radial-gradient(1.6px 1.6px at 58px 222px, rgba(76, 48, 160, 0.8) 50%, transparent 52%),
+    radial-gradient(2px 2px at 140px 108px, rgba(108, 74, 182, 0.9) 50%, transparent 52%),
+    radial-gradient(1.4px 1.4px at 12px 128px, rgba(76, 48, 160, 0.7) 50%, transparent 52%);
   animation-name: twinkle-light;
 }
 html.light .space-top::after {
+  background-image:
+    radial-gradient(2.6px 2.6px at 44px 88px, rgba(76, 48, 160, 0.9) 50%, transparent 52%),
+    radial-gradient(1.6px 1.6px at 190px 30px, rgba(108, 74, 182, 0.85) 50%, transparent 52%),
+    radial-gradient(2.2px 2.2px at 300px 210px, rgba(76, 48, 160, 0.85) 50%, transparent 52%),
+    radial-gradient(1.6px 1.6px at 252px 330px, rgba(108, 74, 182, 0.75) 50%, transparent 52%),
+    radial-gradient(2.8px 2.8px at 120px 290px, rgba(108, 74, 182, 0.9) 50%, transparent 52%),
+    radial-gradient(1.6px 1.6px at 330px 120px, rgba(76, 48, 160, 0.75) 50%, transparent 52%);
   animation-name: twinkle-light;
 }
 @keyframes twinkle-light {
   0% {
-    opacity: 0.12;
+    opacity: 0.35;
   }
   100% {
-    opacity: 0.45;
+    opacity: 1;
   }
 }
 html.light .shooting-star {
-  background: linear-gradient(90deg, transparent, rgba(108, 74, 182, 0.7));
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(108, 74, 182, 0.95));
+  box-shadow: 0 0 8px rgba(108, 74, 182, 0.45);
+}
+/* soft shading around the edges of the page in light mode */
+html.light .bg-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(130% 95% at 50% 35%, transparent 55%, rgba(108, 74, 182, 0.12) 100%);
 }
 
 .cursor-glow {
@@ -1102,7 +1145,10 @@ html.js .animate-chips.in .chip {
   min-height: 100vh;
   display: flex;
   align-items: center;
-  padding: 140px 0 90px;
+  padding: 140px 0 120px;
+}
+#highlights {
+  scroll-margin-top: 70px;
 }
 #particles {
   position: absolute;
@@ -1443,6 +1489,97 @@ html.light .portrait-bg {
   }
   50% {
     translate: 0 -12px;
+  }
+}
+
+/* ---------- Scroll cue ---------- */
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  translate: -50% 0;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.32em;
+  text-transform: lowercase;
+  color: var(--muted);
+  animation: fadeUp 1s var(--ease) 1.8s both;
+  transition: color 0.25s;
+}
+.scroll-cue:hover {
+  color: var(--accent);
+}
+.scroll-cue .mouse {
+  position: relative;
+  width: 26px;
+  height: 42px;
+  border-radius: 16px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--chip-bg);
+  box-shadow: 0 0 22px -6px var(--glow), inset 0 0 12px -6px var(--glow);
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+.scroll-cue:hover .mouse {
+  border-color: var(--accent);
+  box-shadow: 0 0 28px -4px var(--glow), inset 0 0 14px -5px var(--glow);
+}
+.scroll-cue .wheel {
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  width: 4px;
+  height: 9px;
+  margin-left: -2px;
+  border-radius: 4px;
+  background: var(--grad);
+  box-shadow: 0 0 8px var(--accent);
+  animation: wheel 1.8s ease-in-out infinite;
+}
+.scroll-cue .scroll-line {
+  width: 1.5px;
+  height: 26px;
+  border-radius: 2px;
+  background: linear-gradient(var(--accent), transparent);
+  transform-origin: top;
+  animation: line-drip 1.8s ease-in-out infinite;
+}
+@keyframes wheel {
+  0% {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(13px);
+  }
+}
+@keyframes line-drip {
+  0% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  65% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(1) translateY(10px);
+    opacity: 0;
+  }
+}
+@media (max-height: 760px) {
+  .scroll-cue .scroll-line {
+    display: none;
   }
 }
 
@@ -3903,6 +4040,9 @@ body.modal-lock {
   }
   .hero-visual {
     width: min(400px, 82%);
+  }
+  .scroll-cue {
+    display: none;
   }
   .skills-grid {
     grid-template-columns: 1fr 1fr;

@@ -242,8 +242,8 @@
   if (typedEl) {
     const roles = [
       "Full-Stack Developer",
+      "Backend & API Developer",
       "Next.js & React Developer",
-      "Flutter App Developer",
       "Competitive Programmer",
       "Problem Solver",
     ];
