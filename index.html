@@ -3,213 +3,646 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hasin Ishrak — Full-Stack Engineer &amp; Competitive Programmer</title>
     <meta
       name="description"
-      content="Hasin Ishrak - Web Developer and Competitive Programmer Portfolio"
+      content="Hasin Ishrak — frontend-focused full-stack engineer (Next.js, React, NestJS, Flutter) and competitive programmer with 1500+ problems solved. Software Engineering, SUST."
     />
-    <meta
-      name="keywords"
-      content="Hasin Ishrak, Web Developer, Portfolio, Competitive Programming"
-    />
+    <meta name="keywords" content="Hasin Ishrak, Portfolio, Full-Stack Engineer, Next.js, React, Flutter, NestJS, Competitive Programming, SUST" />
     <meta name="author" content="Hasin Ishrak" />
-    <title>Portfolio - Hasin Ishrak</title>
+    <meta name="theme-color" content="#030a24" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Hasin Ishrak — Full-Stack Engineer & Competitive Programmer" />
+    <meta property="og:description" content="Frontend-focused full-stack engineer and competitive programmer. Next.js, React, NestJS, Flutter." />
+    <meta property="og:image" content="https://hasin-ishrak.github.io/assets/hasin.png" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add("js");
+        try {
+          if (localStorage.getItem("theme") === "light") d.classList.add("light");
+          if (!sessionStorage.getItem("hi-visited")) d.classList.add("first-visit", "preloading");
+        } catch (e) {}
+        setTimeout(function () {
+          if (!window.__hiReady) d.classList.remove("js", "preloading");
+        }, 4000);
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/devicon.min.css" />
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body>
-    <header>
-      <div class="scroll-progress"></div>
-      <nav>
-        <div class="left">Hasin's Portfolio</div>
-        <div class="right">
-          <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="projects.html">Projects</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="contact.html">Contact Me</a></li>
-            <li><button id="themeToggle" class="theme-btn">🌙</button></li>
-          </ul>
+  <body data-page="home">
+    <div class="preloader" aria-hidden="true">
+      <div class="preloader-inner">
+        <div class="preloader-mark">HI</div>
+        <div class="preloader-bar"><i></i></div>
+        <div class="preloader-text">Loading portfolio</div>
+      </div>
+    </div>
+    <div class="bg-scene" aria-hidden="true">
+      <div class="bg-grid"></div>
+      <span class="blob b1"></span>
+      <span class="blob b2"></span>
+      <span class="blob b3"></span>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <nav class="container nav" aria-label="Main">
+        <a href="index.html" class="logo" aria-label="Hasin Ishrak — home">
+          <span class="logo-mark">HI</span>
+          <span class="logo-text">Hasin Ishrak<small>// software engineer</small></span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html" data-page="home"><i class="fa-solid fa-house"></i>Home</a></li>
+          <li><a href="projects.html" data-page="projects"><i class="fa-solid fa-layer-group"></i>Projects</a></li>
+          <li><a href="about.html" data-page="about"><i class="fa-solid fa-user"></i>About</a></li>
+          <li><a href="contact.html" data-page="contact"><i class="fa-solid fa-paper-plane"></i>Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a href="assets/Hasin_Ishrak_CV.pdf" target="_blank" rel="noopener" class="btn btn-sm btn-outline nav-cv" data-cv-open aria-label="Preview CV">
+            <i class="fa-regular fa-file-lines"></i><span>CV</span>
+          </a>
+          <button id="themeToggle" class="icon-btn theme-toggle" type="button" aria-label="Switch to light mode">
+            <i class="fa-solid fa-moon"></i><i class="fa-solid fa-sun"></i>
+          </button>
+          <button class="icon-btn menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+            <span></span><span></span><span></span>
+          </button>
         </div>
       </nav>
     </header>
+
     <main>
-      <section class="firstsection">
-        <div class="leftsection">
-          Hi, I am
-          <span class="purple"> Hasin Ishrak </span>
-          <div>I am</div>
-          <span id="element"></span>
-          <div class="hero-buttons">
-            <a
-              href="https://resume-neon-chi.vercel.app/"
-              target="_blank"
-              class="btn preview-btn"
-            >
-              Preview CV
-            </a>
-            <a href="/assets/Hasin'Cv.pdf" download class="btn download-btn">
-              Download CV
-            </a>
-          </div>
-        </div>
-        <div class="rightsection">
-          <img src="assets/mineimage.jpg" alt="" />
-        </div>
-      </section>
-      <hr />
-      <!-- education -->
-      <section class="secondsection">
-        <span class="grey">Cultivating Perspective</span>
-        <h2>Education</h2>
-        <div class="box">
-          <div class="timeline-item">
-            <div class="timeline-content">
-              Secondary School Certificate –
-              <span class="purple">Mymensingh Zilla School</span>
+      <!-- ================= HERO ================= -->
+      <section class="hero" id="home">
+        <canvas id="particles" aria-hidden="true"></canvas>
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="hero-badge"><span class="pulse-dot"></span>Final-year Software Engineering · SUST</span>
+            <h1>
+              <span class="hello"><span data-split>Hi there, I'm</span> <span class="wave" aria-hidden="true">👋</span></span>
+              <span class="name-reveal grad-text">Hasin Ishrak</span>
+            </h1>
+            <p class="typed-line">I'm a <span id="typed"></span></p>
+            <p class="hero-desc">
+              I build complete <strong>Next.js 16 / React 19</strong> apps — storefronts, admin dashboards, auth flows and
+              responsive light/dark UIs — plus <strong>NestJS / Express</strong> APIs and <strong>Flutter</strong> mobile apps.
+              Along the way I've solved <strong>1500+</strong> competitive programming problems.
+            </p>
+            <div class="hero-actions">
+              <a href="projects.html" class="btn btn-primary magnetic">View my work <i class="fa-solid fa-arrow-right"></i></a>
+              <a href="assets/Hasin_Ishrak_CV.pdf" target="_blank" rel="noopener" class="btn btn-outline magnetic" data-cv-open>
+                <i class="fa-regular fa-eye"></i> Preview CV
+              </a>
+              <a href="assets/Hasin_Ishrak_CV.pdf" download="Hasin_Ishrak_CV.pdf" class="btn btn-ghost">
+                <i class="fa-solid fa-download"></i> Download CV
+              </a>
+            </div>
+            <div class="hero-socials">
+              <span class="label">Find me</span>
+              <a class="social" href="https://github.com/Hasin-Ishrak" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+              <a class="social" href="https://www.linkedin.com/in/-hasin-ishrak-/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a class="social" href="https://codeforces.com/profile/Hasin_Ishrak" target="_blank" rel="noopener" aria-label="Codeforces"><span class="si" style="--icon: url('https://cdn.simpleicons.org/codeforces')"></span></a>
+              <a class="social" href="https://leetcode.com/u/ishrak0hasin/" target="_blank" rel="noopener" aria-label="LeetCode"><span class="si" style="--icon: url('https://cdn.simpleicons.org/leetcode')"></span></a>
+              <a class="social" href="mailto:ishrakhasin758@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
             </div>
           </div>
-          <div class="timeline-item">
-            <div class="timeline-content">
-              Higher Secondary Certificate –
-              <span class="purple">Ananda Mohan College, Mymensingh</span>
+
+          <div class="hero-visual">
+            <div class="orbit" aria-hidden="true">
+              <span class="orbit-icon"><i class="devicon-react-original"></i></span>
+              <span class="orbit-icon"><i class="devicon-nextjs-plain"></i></span>
+              <span class="orbit-icon"><i class="devicon-flutter-plain"></i></span>
+              <span class="orbit-icon"><i class="devicon-nestjs-plain"></i></span>
+            </div>
+            <div class="portrait-ring" aria-hidden="true"></div>
+            <div class="portrait-bg" aria-hidden="true"></div>
+            <div class="portrait-img-wrap">
+              <img class="portrait-img" src="assets/hasin.png" alt="Portrait of Hasin Ishrak" width="900" height="900" fetchpriority="high" />
+            </div>
+            <div class="float-badge fb-1">
+              <span class="fb-icon"><i class="fa-solid fa-code"></i></span>
+              <span><b>1500+</b><small>problems solved</small></span>
+            </div>
+            <div class="float-badge fb-2">
+              <span class="fb-icon"><i class="fa-solid fa-star"></i></span>
+              <span><b>CodeChef 3★</b><small>max rating 1675</small></span>
+            </div>
+            <div class="float-badge fb-3">
+              <span class="fb-icon"><i class="fa-solid fa-chart-line"></i></span>
+              <span><b>Codeforces Pupil</b><small>max rating 1343</small></span>
             </div>
           </div>
-          <div class="timeline-item">
-            <div class="timeline-content">
-              Pursuing B.Sc.(Eng) in Software Engineering –
-              <span class="purple"
-                >Shahjalal University of Science and Technology</span
-              >
+        </div>
+        <div class="scroll-cue" aria-hidden="true"><span class="mouse"></span>Scroll</div>
+      </section>
+
+      <!-- ================= STATS ================= -->
+      <section class="section tight" aria-label="Highlights">
+        <div class="container stats" data-stagger="0.08">
+          <div class="card spotlight lift stat">
+            <i class="fa-solid fa-code stat-icon" aria-hidden="true"></i>
+            <div class="stat-num grad-text" data-count="1500" data-suffix="+">1500+</div>
+            <p class="stat-label">Problems solved</p>
+          </div>
+          <div class="card spotlight lift stat">
+            <i class="fa-solid fa-fire stat-icon" aria-hidden="true"></i>
+            <div class="stat-num grad-text" data-count="219">219</div>
+            <p class="stat-label">Days max coding streak</p>
+          </div>
+          <div class="card spotlight lift stat">
+            <i class="fa-solid fa-chart-line stat-icon" aria-hidden="true"></i>
+            <div class="stat-num grad-text" data-count="1343">1343</div>
+            <p class="stat-label">Codeforces max rating</p>
+          </div>
+          <div class="card spotlight lift stat">
+            <i class="fa-solid fa-star stat-icon" aria-hidden="true"></i>
+            <div class="stat-num grad-text" data-count="1675">1675</div>
+            <p class="stat-label">CodeChef max rating · 3★</p>
+          </div>
+          <div class="card spotlight lift stat">
+            <i class="fa-solid fa-graduation-cap stat-icon" aria-hidden="true"></i>
+            <div class="stat-num grad-text" data-count="3.74" data-decimals="2">3.74</div>
+            <p class="stat-label">CGPA · 3rd in class</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TECH MARQUEE ================= -->
+      <section class="section tight" aria-label="Technologies I work with">
+        <div class="marquee">
+          <div class="marquee-track">
+            <span class="tech-pill"><i class="devicon-react-original"></i>React 19</span>
+            <span class="tech-pill"><i class="devicon-nextjs-plain"></i>Next.js 16</span>
+            <span class="tech-pill"><i class="devicon-tailwindcss-plain"></i>Tailwind CSS v4</span>
+            <span class="tech-pill"><i class="devicon-zustand-plain"></i>Zustand</span>
+            <span class="tech-pill"><i class="devicon-framermotion-original"></i>Framer Motion</span>
+            <span class="tech-pill"><i class="devicon-flutter-plain"></i>Flutter</span>
+            <span class="tech-pill"><i class="devicon-dart-plain"></i>Dart</span>
+            <span class="tech-pill"><i class="devicon-javascript-plain"></i>JavaScript</span>
+            <span class="tech-pill"><i class="devicon-nodejs-plain"></i>Node.js</span>
+            <span class="tech-pill"><i class="devicon-nestjs-plain"></i>NestJS</span>
+            <span class="tech-pill"><i class="devicon-axios-plain"></i>Axios</span>
+          </div>
+        </div>
+        <div class="marquee reverse">
+          <div class="marquee-track">
+            <span class="tech-pill"><i class="devicon-express-original"></i>Express</span>
+            <span class="tech-pill"><i class="devicon-fastapi-plain"></i>FastAPI</span>
+            <span class="tech-pill"><i class="devicon-postgresql-plain"></i>PostgreSQL</span>
+            <span class="tech-pill"><i class="devicon-mysql-plain"></i>MySQL</span>
+            <span class="tech-pill"><i class="devicon-prisma-original"></i>Prisma</span>
+            <span class="tech-pill"><i class="devicon-docker-plain"></i>Docker</span>
+            <span class="tech-pill"><i class="devicon-firebase-plain"></i>Firebase</span>
+            <span class="tech-pill"><i class="devicon-git-plain"></i>Git</span>
+            <span class="tech-pill"><i class="devicon-vercel-original"></i>Vercel</span>
+            <span class="tech-pill"><i class="devicon-java-plain"></i>Java</span>
+            <span class="tech-pill"><i class="devicon-python-plain"></i>Python</span>
+            <span class="tech-pill"><i class="devicon-cplusplus-plain"></i>C++</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= EDUCATION ================= -->
+      <section class="section" id="education">
+        <div class="container">
+          <div class="section-head center" data-reveal>
+            <span class="eyebrow"><span class="idx">01</span> Cultivating Perspective</span>
+            <h2 class="section-title">My <span class="grad-text">education</span></h2>
+            <p class="section-sub">From Mymensingh to SUST — the classrooms that shaped how I think.</p>
+          </div>
+
+          <div class="timeline">
+            <span class="timeline-fill" aria-hidden="true"></span>
+
+            <div class="t-item left" data-reveal="left">
+              <span class="t-dot" aria-hidden="true"></span>
+              <article class="card spotlight t-card">
+                <span class="t-meta"><i class="fa-solid fa-graduation-cap"></i> 2023 — Present</span>
+                <h3>BSc (Engg.) in Software Engineering</h3>
+                <p class="school">Shahjalal University of Science and Technology (SUST), Sylhet</p>
+                <div class="gpa"><i class="fa-solid fa-award accent"></i><span>CGPA <b>3.74 / 4.00</b></span><span class="rank">· 3rd in class (after 5th semester)</span></div>
+                <span class="coursework-label">Key coursework</span>
+                <div class="chip-list">
+                  <span class="chip sm">Data Structures</span>
+                  <span class="chip sm">Algorithms</span>
+                  <span class="chip sm">OOP</span>
+                  <span class="chip sm">Operating Systems</span>
+                  <span class="chip sm">Computer Networking</span>
+                  <span class="chip sm">Web Technology</span>
+                  <span class="chip sm">Software Architecture</span>
+                  <span class="chip sm">Design Patterns</span>
+                  <span class="chip sm">Machine Learning</span>
+                  <span class="chip sm">Distributed Systems</span>
+                  <span class="chip sm">Software Project I–III</span>
+                  <span class="chip sm">Verification &amp; Validation</span>
+                </div>
+              </article>
+            </div>
+
+            <div class="t-item right" data-reveal="right">
+              <span class="t-dot" aria-hidden="true"></span>
+              <article class="card spotlight t-card">
+                <span class="t-meta"><i class="fa-solid fa-book-open"></i> HSC</span>
+                <h3>Higher Secondary Certificate</h3>
+                <p class="school">Ananda Mohan College, Mymensingh</p>
+              </article>
+            </div>
+
+            <div class="t-item left" data-reveal="left">
+              <span class="t-dot" aria-hidden="true"></span>
+              <article class="card spotlight t-card">
+                <span class="t-meta"><i class="fa-solid fa-school"></i> SSC</span>
+                <h3>Secondary School Certificate</h3>
+                <p class="school">Mymensingh Zilla School</p>
+              </article>
             </div>
           </div>
         </div>
       </section>
-      <hr />
-      <!-- SKILLS -->
-      <section class="common-section" id="skills">
-        <span class="grey">Fluency in Technology</span>
-        <h2>Skills</h2>
-        <div class="card-box skills-container">
-          <span>Java</span>
-          <span>C++</span>
-          <span>JavaScript</span>
-          <span>HTML</span>
-          <span>CSS</span>
-          <span>React</span>
-          <span>MySQL</span>
-          <span>Node.js</span>
-          <span>Express.js</span>
+
+      <!-- ================= SKILLS ================= -->
+      <section class="section" id="skills">
+        <div class="container">
+          <div class="section-head center" data-reveal>
+            <span class="eyebrow"><span class="idx">02</span> Fluency in Technology</span>
+            <h2 class="section-title">Skills &amp; <span class="grad-text">toolkit</span></h2>
+            <p class="section-sub">The languages, frameworks and platforms I use to take ideas from Figma to production.</p>
+          </div>
+
+          <div class="skills-grid">
+            <article class="card spotlight skill-card span-2 animate-chips" data-reveal>
+              <div class="skill-head">
+                <span class="skill-icon"><i class="fa-solid fa-laptop-code"></i></span>
+                <div>
+                  <h3>Frontend &amp; Mobile</h3>
+                  <p>Interfaces people enjoy using</p>
+                </div>
+                <span class="count">09</span>
+              </div>
+              <div class="chip-list">
+                <span class="chip"><i class="devicon-react-original"></i>React 19</span>
+                <span class="chip"><i class="devicon-nextjs-plain"></i>Next.js 16</span>
+                <span class="chip"><i class="devicon-tailwindcss-plain"></i>Tailwind CSS v4</span>
+                <span class="chip"><i class="devicon-zustand-plain"></i>Zustand</span>
+                <span class="chip"><i class="devicon-framermotion-original"></i>Framer Motion</span>
+                <span class="chip"><i class="fa-solid fa-circle-half-stroke"></i>next-themes</span>
+                <span class="chip"><i class="fa-solid fa-arrows-rotate"></i>React Query</span>
+                <span class="chip"><i class="devicon-axios-plain"></i>Axios</span>
+                <span class="chip"><i class="devicon-flutter-plain"></i>Flutter</span>
+              </div>
+            </article>
+
+            <article class="card spotlight skill-card animate-chips" data-reveal style="--d: 0.08s">
+              <div class="skill-head">
+                <span class="skill-icon"><i class="fa-solid fa-code"></i></span>
+                <div>
+                  <h3>Languages</h3>
+                  <p>The foundations</p>
+                </div>
+                <span class="count">06</span>
+              </div>
+              <div class="chip-list">
+                <span class="chip"><i class="devicon-java-plain"></i>Java</span>
+                <span class="chip"><i class="devicon-python-plain"></i>Python</span>
+                <span class="chip"><i class="devicon-cplusplus-plain"></i>C / C++</span>
+                <span class="chip"><i class="devicon-javascript-plain"></i>JavaScript</span>
+                <span class="chip"><i class="devicon-dart-plain"></i>Dart</span>
+                <span class="chip"><i class="fa-solid fa-database"></i>SQL</span>
+              </div>
+            </article>
+
+            <article class="card spotlight skill-card span-2 animate-chips" data-reveal>
+              <div class="skill-head">
+                <span class="skill-icon"><i class="fa-solid fa-server"></i></span>
+                <div>
+                  <h3>Backend</h3>
+                  <p>APIs, real-time features &amp; auth</p>
+                </div>
+                <span class="count">09</span>
+              </div>
+              <div class="chip-list">
+                <span class="chip"><i class="devicon-nodejs-plain"></i>Node.js</span>
+                <span class="chip"><i class="devicon-express-original"></i>Express</span>
+                <span class="chip"><i class="devicon-nestjs-plain"></i>NestJS</span>
+                <span class="chip"><i class="devicon-fastapi-plain"></i>FastAPI</span>
+                <span class="chip"><i class="fa-solid fa-diagram-project"></i>REST APIs</span>
+                <span class="chip"><i class="fa-solid fa-bolt"></i>WebSocket</span>
+                <span class="chip"><i class="fa-solid fa-key"></i>JWT auth</span>
+                <span class="chip"><i class="fa-solid fa-user-shield"></i>RBAC</span>
+                <span class="chip"><i class="devicon-prisma-original"></i>Prisma ORM</span>
+              </div>
+            </article>
+
+            <article class="card spotlight skill-card animate-chips" data-reveal style="--d: 0.08s">
+              <div class="skill-head">
+                <span class="skill-icon"><i class="fa-solid fa-database"></i></span>
+                <div>
+                  <h3>Databases</h3>
+                  <p>Relational &amp; vector data</p>
+                </div>
+                <span class="count">03</span>
+              </div>
+              <div class="chip-list">
+                <span class="chip"><i class="devicon-postgresql-plain"></i>PostgreSQL</span>
+                <span class="chip"><i class="devicon-mysql-plain"></i>MySQL</span>
+                <span class="chip"><i class="fa-solid fa-vector-square"></i>pgvector · embeddings &amp; similarity search</span>
+              </div>
+            </article>
+
+            <article class="card spotlight skill-card span-3 animate-chips" data-reveal>
+              <div class="skill-head">
+                <span class="skill-icon"><i class="fa-solid fa-screwdriver-wrench"></i></span>
+                <div>
+                  <h3>Tools &amp; Platforms</h3>
+                  <p>Ship, deploy, collaborate</p>
+                </div>
+                <span class="count">09</span>
+              </div>
+              <div class="chip-list">
+                <span class="chip"><i class="devicon-docker-plain"></i>Docker</span>
+                <span class="chip"><i class="devicon-git-plain"></i>Git</span>
+                <span class="chip"><i class="devicon-github-original"></i>GitHub</span>
+                <span class="chip"><i class="fa-solid fa-cloud"></i>Render</span>
+                <span class="chip"><i class="devicon-vercel-original"></i>Vercel</span>
+                <span class="chip"><i class="devicon-firebase-plain"></i>Firebase</span>
+                <span class="chip"><i class="fa-solid fa-cloud-arrow-up"></i>Cloudinary</span>
+                <span class="chip"><i class="devicon-postman-plain"></i>Postman</span>
+                <span class="chip"><i class="devicon-figma-plain"></i>Figma</span>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
-      <hr />
-      <!-- COMPETITIVE PROGRAMMING -->
-      <section class="common-section" id="cp">
-        <span class="grey">Algorithmic Artistry</span>
-        <h2>Competitive Programming</h2>
 
-        <div class="card-box cp-logos">
-          <a href="https://codeforces.com/profile/Hasin_Ishrak" target="_blank">
-            <img
-              src="https://sta.codeforces.com/s/91866/images/codeforces-logo-with-telegram.png"
-              alt="Codeforces"
-            />
-          </a>
-          <a href="https://www.codechef.com/users/ishrak0hasin" target="_blank">
-            <img
-              src="https://cdn.codechef.com/images/cc-logo.svg"
-              alt="CodeChef"
-            />
-          </a>
+      <!-- ================= COMPETITIVE PROGRAMMING ================= -->
+      <section class="section" id="cp">
+        <div class="container">
+          <div class="section-head center" data-reveal>
+            <span class="eyebrow"><span class="idx">03</span> Algorithmic Artistry</span>
+            <h2 class="section-title">Competitive <span class="grad-text">programming</span></h2>
+            <p class="section-sub">Ratings come and go. The daily habit of solving hard problems stays.</p>
+          </div>
 
-          <a href="https://leetcode.com/u/ishrak0hasin/" target="_blank">
-            <img
-              src="https://upload.wikimedia.org/wikipedia/commons/1/19/LeetCode_logo_black.png"
-              alt="LeetCode"
-            />
-          </a>
+          <div class="cp-grid">
+            <div class="card spotlight cp-hero" data-reveal="left">
+              <div class="cp-big grad-text" data-count="1500" data-suffix="+">1500+</div>
+              <p class="cp-big-label">problems solved across Codeforces, LeetCode, CodeChef, CSES, UVa and more</p>
+              <p>
+                Driven by a <strong class="accent">consistency-first</strong> mindset, I break complex problems into elegant
+                solutions and optimise them under contest pressure. For me, competitive programming isn't just about
+                ratings — it's about daily growth and sharpening analytical thinking.
+              </p>
+              <div class="cp-badges">
+                <span class="chip"><i class="fa-solid fa-fire flame"></i>219-day max streak</span>
+                <span class="chip"><i class="fa-solid fa-star"></i>CodeChef 3★</span>
+                <span class="chip"><i class="fa-solid fa-medal"></i>Codeforces Pupil</span>
+              </div>
+            </div>
 
-          <a
-            href="https://www.hackerrank.com/profile/ishrakhasin758"
-            target="_blank"
-          >
-            <img
-              src="https://upload.wikimedia.org/wikipedia/commons/6/65/HackerRank_logo.png"
-              alt="HackerRank"
-            />
-          </a>
-
-          <a href="https://atcoder.jp/users/ishrak0hasin" target="_blank">
-            <img
-              src="https://img.atcoder.jp/assets/atcoder.png"
-              alt="AtCoder"
-            />
-          </a>
-          <a
-            href="https://www.hackerearth.com/@ishrakhasin758/"
-            target="_blank"
-          >
-            <img
-              src="https://upload.wikimedia.org/wikipedia/commons/e/e8/HackerEarth_logo.png"
-              alt="HackerEarth"
-            />
-          </a>
-        </div>
-        <br />
-        <div class="descriptions">
-          Driven by a <span class="purple">Consistency-First</span> mindset, I
-          have maintained a 200+ day streak in competitive programming, solving
-          over
-          <strong
-            >over
-            <span class="purple"
-              ><span id="problemCount">0</span>+ problems</span
-            >
-          </strong>
-          across multiple platforms. As a
-          <strong><span class="purple">3★ CodeChef Coder</span></strong> and
-          <strong><span class="purple">Green Codeforces Pupil</span></strong
-          >, I focus on breaking complex problems into elegant solutions while
-          optimizing performance under contest pressure. Competitive
-          programming, for me, is not just about ratings it’s about daily growth
-          and sharpening analytical thinking.
+            <div class="platforms" data-stagger="0.07">
+              <a class="card spotlight platform" href="https://codeforces.com/profile/Hasin_Ishrak" target="_blank" rel="noopener">
+                <div class="platform-top">
+                  <span class="platform-logo"><span class="si" style="--icon: url('https://cdn.simpleicons.org/codeforces')"></span></span>
+                  <span class="platform-name">Codeforces</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square platform-arrow"></i>
+                </div>
+                <div class="platform-value">1343 <small>max · Pupil</small></div>
+                <div class="platform-handle">@Hasin_Ishrak</div>
+              </a>
+              <a class="card spotlight platform" href="https://www.codechef.com/users/ishrak0hasin" target="_blank" rel="noopener">
+                <div class="platform-top">
+                  <span class="platform-logo"><span class="si" style="--icon: url('https://cdn.simpleicons.org/codechef')"></span></span>
+                  <span class="platform-name">CodeChef</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square platform-arrow"></i>
+                </div>
+                <div class="platform-value">1675 <small>max · 3★</small></div>
+                <div class="platform-handle">@ishrak0hasin</div>
+              </a>
+              <a class="card spotlight platform" href="https://leetcode.com/u/ishrak0hasin/" target="_blank" rel="noopener">
+                <div class="platform-top">
+                  <span class="platform-logo"><span class="si" style="--icon: url('https://cdn.simpleicons.org/leetcode')"></span></span>
+                  <span class="platform-name">LeetCode</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square platform-arrow"></i>
+                </div>
+                <div class="platform-value">100+ <small>solved</small></div>
+                <div class="platform-handle">@ishrak0hasin</div>
+              </a>
+              <a class="card spotlight platform" href="https://www.hackerrank.com/profile/ishrakhasin758" target="_blank" rel="noopener">
+                <div class="platform-top">
+                  <span class="platform-logo"><span class="si" style="--icon: url('https://cdn.simpleicons.org/hackerrank')"></span></span>
+                  <span class="platform-name">HackerRank</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square platform-arrow"></i>
+                </div>
+                <div class="platform-value">Certified <small>PS &amp; SQL</small></div>
+                <div class="platform-handle">@ishrakhasin758</div>
+              </a>
+              <a class="card spotlight platform" href="https://atcoder.jp/users/ishrak0hasin" target="_blank" rel="noopener">
+                <div class="platform-top">
+                  <span class="platform-logo"><span class="mono">AC</span></span>
+                  <span class="platform-name">AtCoder</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square platform-arrow"></i>
+                </div>
+                <div class="platform-value">Profile <small>contests</small></div>
+                <div class="platform-handle">@ishrak0hasin</div>
+              </a>
+              <a class="card spotlight platform" href="https://www.hackerearth.com/@ishrakhasin758/" target="_blank" rel="noopener">
+                <div class="platform-top">
+                  <span class="platform-logo"><span class="si" style="--icon: url('https://cdn.simpleicons.org/hackerearth')"></span></span>
+                  <span class="platform-name">HackerEarth</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square platform-arrow"></i>
+                </div>
+                <div class="platform-value">Profile <small>practice</small></div>
+                <div class="platform-handle">@ishrakhasin758</div>
+              </a>
+            </div>
+          </div>
         </div>
       </section>
-      <hr />
-      <!-- ACHIEVEMENTS -->
-      <section class="common-section" id="achievements">
-        <span class="grey">Evidence of Excellence</span>
-        <h2>Achievements</h2>
-        <div class="descriptions">
-          <p>🏆 Math Olympiad Champion</p>
-          <p>🥈 Biology Olympiad – First Runner Up</p>
-          <p>🥈 Sudoku Olympiad – First Runner Up</p>
+
+      <!-- ================= ACHIEVEMENTS ================= -->
+      <section class="section" id="achievements">
+        <div class="container">
+          <div class="section-head center" data-reveal>
+            <span class="eyebrow"><span class="idx">04</span> Evidence of Excellence</span>
+            <h2 class="section-title">Achievements &amp; <span class="grad-text">awards</span></h2>
+          </div>
+          <div class="ach-grid" data-stagger="0.07">
+            <article class="card spotlight lift ach">
+              <span class="ach-icon"><i class="fa-solid fa-rocket"></i></span>
+              <div>
+                <span class="ach-rank">Finalist</span>
+                <h3>BDApps NADB</h3>
+                <p>Built monetised apps on the BDApps platform.</p>
+              </div>
+            </article>
+            <article class="card spotlight lift ach">
+              <span class="ach-icon"><i class="fa-solid fa-laptop-code"></i></span>
+              <div>
+                <span class="ach-rank">Top 10</span>
+                <h3>Sohoz Coding — Code Battle &amp; CS Fundamentals</h3>
+              </div>
+            </article>
+            <article class="card spotlight lift ach">
+              <span class="ach-icon"><i class="fa-solid fa-chart-column"></i></span>
+              <div>
+                <span class="ach-rank">Top 30</span>
+                <h3>IUT Datathon 2026</h3>
+              </div>
+            </article>
+            <article class="card spotlight lift ach">
+              <span class="ach-icon"><i class="fa-solid fa-trophy"></i></span>
+              <div>
+                <span class="ach-rank">Champion</span>
+                <h3>Math Olympiad</h3>
+              </div>
+            </article>
+            <article class="card spotlight lift ach">
+              <span class="ach-icon"><i class="fa-solid fa-dna"></i></span>
+              <div>
+                <span class="ach-rank">Champion</span>
+                <h3>Biology Olympiad</h3>
+              </div>
+            </article>
+            <article class="card spotlight lift ach">
+              <span class="ach-icon"><i class="fa-solid fa-table-cells"></i></span>
+              <div>
+                <span class="ach-rank">First Runner-Up</span>
+                <h3>Sudoku Olympiad</h3>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
-      <hr />
-      <!-- Organizational posts -->
-      <section class="common-section" id="achievements">
-        <span class="grey">Evidence of Excellence</span>
-        <h2>Engagement & Outreach</h2>
-        <div class="descriptions">
-          <p>
-            <span class="purple">Assistant Organizing Secretary</span>,
-            <strong>SWE Society</strong> | [July, 2025] – Present
-          </p>
+
+      <!-- ================= CERTIFICATIONS & LEADERSHIP ================= -->
+      <section class="section" id="engagement">
+        <div class="container">
+          <div class="section-head center" data-reveal>
+            <span class="eyebrow"><span class="idx">05</span> Engagement &amp; Outreach</span>
+            <h2 class="section-title">Certifications &amp; <span class="grad-text">leadership</span></h2>
+          </div>
+          <div class="duo">
+            <div class="card spotlight" data-reveal="left">
+              <h3><i class="fa-solid fa-certificate"></i> Certifications</h3>
+              <div class="list-item">
+                <span class="list-icon"><i class="fa-solid fa-network-wired"></i></span>
+                <div>
+                  <h4>Networking Basics</h4>
+                  <p>Cisco Networking Academy</p>
+                </div>
+              </div>
+              <div class="list-item">
+                <span class="list-icon"><i class="fa-brands fa-hackerrank"></i></span>
+                <div>
+                  <h4>Problem Solving</h4>
+                  <p>HackerRank</p>
+                </div>
+              </div>
+              <div class="list-item">
+                <span class="list-icon"><i class="fa-solid fa-database"></i></span>
+                <div>
+                  <h4>SQL (Basic)</h4>
+                  <p>HackerRank</p>
+                </div>
+              </div>
+            </div>
+            <div class="card spotlight" data-reveal="right">
+              <h3><i class="fa-solid fa-people-group"></i> Leadership &amp; Activities</h3>
+              <div class="list-item">
+                <span class="list-icon"><i class="fa-solid fa-user-tie"></i></span>
+                <div>
+                  <h4>Assistant General Secretary</h4>
+                  <p>SWE Society, SUST</p>
+                  <span class="date-pill now">Sep 2026 — Present</span>
+                </div>
+              </div>
+              <div class="list-item">
+                <span class="list-icon"><i class="fa-solid fa-handshake"></i></span>
+                <div>
+                  <h4>Assistant Organizing Secretary</h4>
+                  <p>SWE Society, SUST</p>
+                  <span class="date-pill">Jul 2025 — Aug 2026</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CTA ================= -->
+      <section class="section">
+        <div class="container">
+          <div class="cta" data-reveal="zoom">
+            <span class="eyebrow">What's next?</span>
+            <h2 class="section-title">Have an idea, a role or a problem to solve? <span class="grad-text">Let's talk.</span></h2>
+            <p>I'm always happy to chat about frontend engineering, full-stack products, Flutter apps — or a tricky algorithm.</p>
+            <div class="cta-actions">
+              <a href="contact.html" class="btn btn-primary magnetic">Get in touch <i class="fa-solid fa-arrow-right"></i></a>
+              <a href="projects.html" class="btn btn-outline magnetic"><i class="fa-solid fa-layer-group"></i> See projects</a>
+            </div>
+          </div>
         </div>
       </section>
     </main>
+
     <footer class="site-footer">
-      <div class="footer-content">
-        <p class="footer-name">Hasin Ishrak</p>
-        <hr />
-        <p class="footer-note">© <span id="year"></span> All rights reserved</p>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="index.html" class="logo" aria-label="Hasin Ishrak — home">
+              <span class="logo-mark">HI</span>
+              <span class="logo-text">Hasin Ishrak<small>// software engineer</small></span>
+            </a>
+            <p>Frontend-focused full-stack engineer and competitive programmer from Bangladesh, building thoughtful products for web and mobile.</p>
+            <div class="footer-socials">
+              <a class="social" href="https://github.com/Hasin-Ishrak" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+              <a class="social" href="https://www.linkedin.com/in/-hasin-ishrak-/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a class="social" href="https://codeforces.com/profile/Hasin_Ishrak" target="_blank" rel="noopener" aria-label="Codeforces"><span class="si" style="--icon: url('https://cdn.simpleicons.org/codeforces')"></span></a>
+              <a class="social" href="https://leetcode.com/u/ishrak0hasin/" target="_blank" rel="noopener" aria-label="LeetCode"><span class="si" style="--icon: url('https://cdn.simpleicons.org/leetcode')"></span></a>
+              <a class="social" href="https://www.facebook.com/hasin.ishrak.723459" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+              <a class="social" href="https://www.instagram.com/_hasin_ishrak_/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Navigate</h4>
+            <ul>
+              <li><a href="index.html"><i class="fa-solid fa-angle-right"></i>Home</a></li>
+              <li><a href="projects.html"><i class="fa-solid fa-angle-right"></i>Projects</a></li>
+              <li><a href="about.html"><i class="fa-solid fa-angle-right"></i>About</a></li>
+              <li><a href="contact.html"><i class="fa-solid fa-angle-right"></i>Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contact</h4>
+            <ul>
+              <li><a href="mailto:ishrakhasin758@gmail.com"><i class="fa-solid fa-envelope"></i>ishrakhasin758@gmail.com</a></li>
+              <li><a href="tel:+8801799294444"><i class="fa-solid fa-phone"></i>+880 1799-294444</a></li>
+              <li><span><i class="fa-solid fa-location-dot"></i>Dhaka, Bangladesh</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© <span data-year>2026</span> Hasin Ishrak. All rights reserved.</span>
+          <span>Designed &amp; built with <span class="heart">♥</span> using HTML, CSS &amp; JavaScript</span>
+        </div>
       </div>
     </footer>
+
+    <button class="to-top" type="button" aria-label="Back to top">
+      <svg viewBox="0 0 52 52" aria-hidden="true"><circle class="ring-track" cx="26" cy="26" r="23" /><circle class="ring-bar" cx="26" cy="26" r="23" /></svg>
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
     <script src="https://unpkg.com/typed.js@3.0.0/dist/typed.umd.js"></script>
     <script src="main.js"></script>
   </body>

@@ -3,82 +3,272 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>About - Hasin Ishrak</title>
+    <title>About — Hasin Ishrak</title>
+    <meta
+      name="description"
+      content="About Hasin Ishrak — final-year Software Engineering undergraduate at SUST, frontend-focused full-stack engineer and competitive programmer."
+    />
+    <meta name="author" content="Hasin Ishrak" />
+    <meta name="theme-color" content="#030a24" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="About — Hasin Ishrak" />
+    <meta property="og:description" content="Final-year Software Engineering undergraduate at SUST, frontend-focused full-stack engineer and competitive programmer." />
+    <meta property="og:image" content="https://hasin-ishrak.github.io/assets/hasin.png" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add("js");
+        try {
+          if (localStorage.getItem("theme") === "light") d.classList.add("light");
+          if (!sessionStorage.getItem("hi-visited")) d.classList.add("first-visit", "preloading");
+        } catch (e) {}
+        setTimeout(function () {
+          if (!window.__hiReady) d.classList.remove("js", "preloading");
+        }, 4000);
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/devicon.min.css" />
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body>
-    <header>
-      <nav>
-        <div class="left">Hasin's Portfolio</div>
-        <div class="right">
-          <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="projects.html">Projects</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="contact.html">Contact Me</a></li>
-            <li> <button id="themeToggle" class="theme-btn">🌙</button></li>
-          </ul>
+  <body data-page="about">
+    <div class="preloader" aria-hidden="true">
+      <div class="preloader-inner">
+        <div class="preloader-mark">HI</div>
+        <div class="preloader-bar"><i></i></div>
+        <div class="preloader-text">Loading portfolio</div>
+      </div>
+    </div>
+    <div class="bg-scene" aria-hidden="true">
+      <div class="bg-grid"></div>
+      <span class="blob b1"></span>
+      <span class="blob b2"></span>
+      <span class="blob b3"></span>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <nav class="container nav" aria-label="Main">
+        <a href="index.html" class="logo" aria-label="Hasin Ishrak — home">
+          <span class="logo-mark">HI</span>
+          <span class="logo-text">Hasin Ishrak<small>// software engineer</small></span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html" data-page="home"><i class="fa-solid fa-house"></i>Home</a></li>
+          <li><a href="projects.html" data-page="projects"><i class="fa-solid fa-layer-group"></i>Projects</a></li>
+          <li><a href="about.html" data-page="about"><i class="fa-solid fa-user"></i>About</a></li>
+          <li><a href="contact.html" data-page="contact"><i class="fa-solid fa-paper-plane"></i>Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a href="assets/Hasin_Ishrak_CV.pdf" target="_blank" rel="noopener" class="btn btn-sm btn-outline nav-cv" data-cv-open aria-label="Preview CV">
+            <i class="fa-regular fa-file-lines"></i><span>CV</span>
+          </a>
+          <button id="themeToggle" class="icon-btn theme-toggle" type="button" aria-label="Switch to light mode">
+            <i class="fa-solid fa-moon"></i><i class="fa-solid fa-sun"></i>
+          </button>
+          <button class="icon-btn menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+            <span></span><span></span><span></span>
+          </button>
         </div>
       </nav>
     </header>
-    <main>
-      <section class="common-section">
-        <span class="grey">Get To Know Me</span>
-        <h2>About Me</h2>
 
-        <div class="descriptions">
-          <h1 class="purple" style="text-align: center; margin: 10px">
-            Hasin Ishrak
-          </h1>
-          <p>
-            I am a
-            <strong
-              ><span class="purple">Software Engineering</span> student</strong
-            >
-            at
-            <span class="purple"
-              >Shahjalal University of Science and Technology</span
-            >. I am passionate about building scalable web applications and
-            solving complex algorithmic problems.
-          </p>
-          <p>
-            With a strong foundation in
-            <strong>Data Structures and Algorithms</strong>, I actively
-            participate in competitive programming and consistently work on
-            improving my analytical thinking and optimization skills.
-          </p>
-          <p>
-            My primary interests lie in
-            <strong>Full-Stack Web Development</strong> and
-            <strong>Backend Engineering</strong>. I enjoy transforming ideas
-            into functional, efficient, and user-friendly applications.
-          </p>
-          <p>
-            Currently, I am focused on strengthening my expertise in
-            <strong>React, Node.js, and System Design</strong> while continuing
-            to challenge myself through competitive programming.
-          </p>
-          <p>
-            My goal is to become a software engineer who builds impactful
-            solutions that combine performance, clean architecture, and elegant
-            design.
-          </p>
+    <main>
+      <!-- ================= INTRO ================= -->
+      <section class="about-hero">
+        <div class="container about-grid">
+          <div class="about-photo" data-reveal="left">
+            <div class="frame">
+              <img src="assets/mineimage.jpg" alt="Hasin Ishrak standing with arms crossed at a cricket stadium" width="2028" height="2028" />
+            </div>
+            <div class="rotating-badge" aria-hidden="true">
+              <svg viewBox="0 0 120 120">
+                <defs><path id="badgeCircle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" /></defs>
+                <text><textPath href="#badgeCircle">Software Engineer • Problem Solver • </textPath></text>
+              </svg>
+              <span class="center">SWE</span>
+            </div>
+          </div>
+
+          <div class="about-copy" data-reveal="right">
+            <span class="eyebrow">Get to know me</span>
+            <h1>Engineer by craft, <span class="grad-text">problem solver</span> by habit.</h1>
+            <p>
+              I'm <strong>Hasin Ishrak</strong>, a final-year <strong>Software Engineering</strong> undergraduate at
+              <strong>Shahjalal University of Science and Technology (SUST)</strong>, currently 3rd in my class with a CGPA of 3.74.
+            </p>
+            <p>
+              I'm a frontend-focused full-stack engineer. I build complete Next.js and React apps — customer storefronts, admin
+              dashboards, auth flows, state management and responsive light/dark UIs — and ship the NestJS / Express APIs,
+              WebSocket features and PostgreSQL / MySQL schemas behind them. I also build Flutter mobile apps.
+            </p>
+            <p>
+              Competitive programming keeps my thinking sharp: 1500+ problems solved, Codeforces Pupil and CodeChef 3★. My goal is
+              to build impactful software that combines performance, clean architecture and elegant design.
+            </p>
+
+            <div class="facts" data-stagger="0.06">
+              <div class="fact"><i class="fa-solid fa-location-dot"></i><div><small>Based in</small><span>Dhaka, Bangladesh</span></div></div>
+              <div class="fact"><i class="fa-solid fa-building-columns"></i><div><small>University</small><span>SUST, Sylhet</span></div></div>
+              <div class="fact"><i class="fa-solid fa-graduation-cap"></i><div><small>Degree</small><span>BSc (Engg.) SWE · 2023 — Present</span></div></div>
+              <div class="fact"><i class="fa-solid fa-award"></i><div><small>CGPA</small><span>3.74 / 4.00 · 3rd in class</span></div></div>
+            </div>
+
+            <div class="about-actions">
+              <a href="assets/Hasin_Ishrak_CV.pdf" target="_blank" rel="noopener" class="btn btn-primary magnetic" data-cv-open><i class="fa-regular fa-eye"></i> Preview CV</a>
+              <a href="contact.html" class="btn btn-outline magnetic">Say hello <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= WHAT I DO ================= -->
+      <section class="section">
+        <div class="container">
+          <div class="section-head center" data-reveal>
+            <span class="eyebrow">What I do</span>
+            <h2 class="section-title">From pixels to <span class="grad-text">production</span></h2>
+            <p class="section-sub">I enjoy owning a feature end to end — the interface, the API behind it and the data underneath.</p>
+          </div>
+          <div class="do-grid" data-stagger="0.08">
+            <article class="card spotlight lift do-card">
+              <span class="skill-icon"><i class="fa-solid fa-laptop-code"></i></span>
+              <h3>Frontend Engineering</h3>
+              <p>Next.js 16 / React 19 apps with App Router, role-protected admin panels, smooth state management and responsive light/dark UIs.</p>
+              <span class="stack">Next.js · React · Tailwind · Zustand · Framer Motion</span>
+            </article>
+            <article class="card spotlight lift do-card">
+              <span class="skill-icon"><i class="fa-solid fa-server"></i></span>
+              <h3>Backend &amp; APIs</h3>
+              <p>NestJS and Express APIs, WebSocket and SSE features, queues and well-designed PostgreSQL / MySQL schemas — built to be reliable.</p>
+              <span class="stack">NestJS · Express · PostgreSQL · Redis · JWT</span>
+            </article>
+            <article class="card spotlight lift do-card">
+              <span class="skill-icon"><i class="fa-solid fa-mobile-screen-button"></i></span>
+              <h3>Mobile Apps</h3>
+              <p>Offline-first Flutter apps with Firebase, Hive caching, push notifications and Gemini-powered AI features.</p>
+              <span class="stack">Flutter · Dart · Firebase · Hive · Gemini</span>
+            </article>
+            <article class="card spotlight lift do-card">
+              <span class="skill-icon"><i class="fa-solid fa-brain"></i></span>
+              <h3>Problem Solving</h3>
+              <p>1500+ problems across Codeforces, LeetCode, CodeChef, CSES and UVa, with a 219-day max streak.</p>
+              <span class="stack">C++ · Java · Python · DSA</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PRINCIPLES ================= -->
+      <section class="section">
+        <div class="container">
+          <div class="section-head center" data-reveal>
+            <span class="eyebrow">How I work</span>
+            <h2 class="section-title">Principles I <span class="grad-text">build by</span></h2>
+          </div>
+          <div class="principles" data-stagger="0.08">
+            <article class="card spotlight lift principle">
+              <span class="num">01</span>
+              <div>
+                <h3>Consistency first</h3>
+                <p>Small daily progress compounds — the same habit behind a 219-day problem-solving streak.</p>
+              </div>
+            </article>
+            <article class="card spotlight lift principle">
+              <span class="num">02</span>
+              <div>
+                <h3>Clean architecture</h3>
+                <p>Layered, readable code with clear boundaries — from App Router route groups to NestJS modules.</p>
+              </div>
+            </article>
+            <article class="card spotlight lift principle">
+              <span class="num">03</span>
+              <div>
+                <h3>Reliability matters</h3>
+                <p>Transactions, retries and plain error messages. Good software fails gracefully and tells you why.</p>
+              </div>
+            </article>
+            <article class="card spotlight lift principle">
+              <span class="num">04</span>
+              <div>
+                <h3>Team-ready</h3>
+                <p>Comfortable in remote teams, with Git-first workflows, clear API contracts and honest communication.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="cta" data-reveal="zoom">
+            <span class="eyebrow">Beyond code</span>
+            <h2 class="section-title">Assistant General Secretary at <span class="grad-text">SWE Society, SUST</span></h2>
+            <p>Helping organise events and bring the software engineering community at SUST together.</p>
+            <div class="cta-actions">
+              <a href="projects.html" class="btn btn-primary magnetic"><i class="fa-solid fa-layer-group"></i> See my projects</a>
+              <a href="contact.html" class="btn btn-outline magnetic">Get in touch <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </div>
         </div>
       </section>
     </main>
+
     <footer class="site-footer">
-      <div class="footer-content">
-        <p class="footer-name">Hasin Ishrak</p>
-        <hr />
-        <p class="footer-note">© <span id="year"></span> All rights reserved</p>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="index.html" class="logo" aria-label="Hasin Ishrak — home">
+              <span class="logo-mark">HI</span>
+              <span class="logo-text">Hasin Ishrak<small>// software engineer</small></span>
+            </a>
+            <p>Frontend-focused full-stack engineer and competitive programmer from Bangladesh, building thoughtful products for web and mobile.</p>
+            <div class="footer-socials">
+              <a class="social" href="https://github.com/Hasin-Ishrak" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+              <a class="social" href="https://www.linkedin.com/in/-hasin-ishrak-/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a class="social" href="https://codeforces.com/profile/Hasin_Ishrak" target="_blank" rel="noopener" aria-label="Codeforces"><span class="si" style="--icon: url('https://cdn.simpleicons.org/codeforces')"></span></a>
+              <a class="social" href="https://leetcode.com/u/ishrak0hasin/" target="_blank" rel="noopener" aria-label="LeetCode"><span class="si" style="--icon: url('https://cdn.simpleicons.org/leetcode')"></span></a>
+              <a class="social" href="https://www.facebook.com/hasin.ishrak.723459" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+              <a class="social" href="https://www.instagram.com/_hasin_ishrak_/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Navigate</h4>
+            <ul>
+              <li><a href="index.html"><i class="fa-solid fa-angle-right"></i>Home</a></li>
+              <li><a href="projects.html"><i class="fa-solid fa-angle-right"></i>Projects</a></li>
+              <li><a href="about.html"><i class="fa-solid fa-angle-right"></i>About</a></li>
+              <li><a href="contact.html"><i class="fa-solid fa-angle-right"></i>Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contact</h4>
+            <ul>
+              <li><a href="mailto:ishrakhasin758@gmail.com"><i class="fa-solid fa-envelope"></i>ishrakhasin758@gmail.com</a></li>
+              <li><a href="tel:+8801799294444"><i class="fa-solid fa-phone"></i>+880 1799-294444</a></li>
+              <li><span><i class="fa-solid fa-location-dot"></i>Dhaka, Bangladesh</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© <span data-year>2026</span> Hasin Ishrak. All rights reserved.</span>
+          <span>Designed &amp; built with <span class="heart">♥</span> using HTML, CSS &amp; JavaScript</span>
+        </div>
       </div>
     </footer>
+
+    <button class="to-top" type="button" aria-label="Back to top">
+      <svg viewBox="0 0 52 52" aria-hidden="true"><circle class="ring-track" cx="26" cy="26" r="23" /><circle class="ring-bar" cx="26" cy="26" r="23" /></svg>
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
     <script src="main.js"></script>
   </body>
 </html>

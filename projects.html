@@ -3,94 +3,548 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Projects - Hasin Ishrak</title>
+    <title>Projects — Hasin Ishrak</title>
+    <meta
+      name="description"
+      content="Selected projects by Hasin Ishrak: Emni Note, Carry Me, Mohor, Pocket Khoroch, Brain Games and a Bank Management System — Next.js, NestJS, Flutter and more."
+    />
+    <meta name="author" content="Hasin Ishrak" />
+    <meta name="theme-color" content="#030a24" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Projects — Hasin Ishrak" />
+    <meta property="og:description" content="Full-stack web apps and Flutter mobile apps built by Hasin Ishrak." />
+    <meta property="og:image" content="https://hasin-ishrak.github.io/assets/hasin.png" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add("js");
+        try {
+          if (localStorage.getItem("theme") === "light") d.classList.add("light");
+          if (!sessionStorage.getItem("hi-visited")) d.classList.add("first-visit", "preloading");
+        } catch (e) {}
+        setTimeout(function () {
+          if (!window.__hiReady) d.classList.remove("js", "preloading");
+        }, 4000);
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/devicon.min.css" />
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body>
-    <header>
-      <nav>
-        <div class="left">Hasin's Portfolio</div>
-        <div class="right">
-          <ul>
-             <li><a href="index.html">Home</a></li>
-            <li><a href="projects.html">Projects</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="contact.html">Contact Me</a></li>
-            <li> <button id="themeToggle" class="theme-btn">🌙</button></li>
-          </ul>
+  <body data-page="projects">
+    <div class="preloader" aria-hidden="true">
+      <div class="preloader-inner">
+        <div class="preloader-mark">HI</div>
+        <div class="preloader-bar"><i></i></div>
+        <div class="preloader-text">Loading portfolio</div>
+      </div>
+    </div>
+    <div class="bg-scene" aria-hidden="true">
+      <div class="bg-grid"></div>
+      <span class="blob b1"></span>
+      <span class="blob b2"></span>
+      <span class="blob b3"></span>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <nav class="container nav" aria-label="Main">
+        <a href="index.html" class="logo" aria-label="Hasin Ishrak — home">
+          <span class="logo-mark">HI</span>
+          <span class="logo-text">Hasin Ishrak<small>// software engineer</small></span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html" data-page="home"><i class="fa-solid fa-house"></i>Home</a></li>
+          <li><a href="projects.html" data-page="projects"><i class="fa-solid fa-layer-group"></i>Projects</a></li>
+          <li><a href="about.html" data-page="about"><i class="fa-solid fa-user"></i>About</a></li>
+          <li><a href="contact.html" data-page="contact"><i class="fa-solid fa-paper-plane"></i>Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a href="assets/Hasin_Ishrak_CV.pdf" target="_blank" rel="noopener" class="btn btn-sm btn-outline nav-cv" data-cv-open aria-label="Preview CV">
+            <i class="fa-regular fa-file-lines"></i><span>CV</span>
+          </a>
+          <button id="themeToggle" class="icon-btn theme-toggle" type="button" aria-label="Switch to light mode">
+            <i class="fa-solid fa-moon"></i><i class="fa-solid fa-sun"></i>
+          </button>
+          <button class="icon-btn menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+            <span></span><span></span><span></span>
+          </button>
         </div>
       </nav>
     </header>
+
     <main>
-      <section class="common-section">
-        <span class="grey">Review my work</span>
-        <h2>Projects</h2>
-        <section class="common-section" id="achievements">
-          <div class="descriptions">
-            <h3><span class="purple">Lost and Found</span></h3>
-            <p>A web app for finding lost items and a marketplace.</p>
-            <p><strong>Tech:</strong> ReactJS, Node.js, MySQL</p>
+      <section class="page-hero">
+        <div class="container">
+          <span class="terminal-path"><b>hasin@portfolio</b>:~/projects$ ls --featured <span class="caret"></span></span>
+          <h1>Things I've <span class="grad-text">designed &amp; built</span></h1>
+          <p class="lead">Full-stack web platforms and Flutter apps — from queue-driven publishing pipelines to carrier-billed AI quizzes. Each one taught me something new.</p>
+          <div class="filters" role="group" aria-label="Filter projects">
+            <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All <span class="n">06</span></button>
+            <button class="filter-btn" type="button" data-filter="web" aria-pressed="false"><i class="fa-solid fa-globe"></i> Web <span class="n">04</span></button>
+            <button class="filter-btn" type="button" data-filter="mobile" aria-pressed="false"><i class="fa-solid fa-mobile-screen-button"></i> Mobile <span class="n">02</span></button>
+            <button class="filter-btn" type="button" data-filter="live" aria-pressed="false"><i class="fa-solid fa-signal"></i> Live <span class="n">02</span></button>
           </div>
-        </section>
-       
-        <section class="common-section" id="achievements">
-          <div class="descriptions">
-            <h3><span class="purple">Chat App</span></h3>
-            <p>
-              A Java-based chat app using TCP connection within the same IP
-              address.
+        </div>
+      </section>
+
+      <section class="container projects" aria-label="Featured projects">
+        <!-- ================= 01 EMNI NOTE ================= -->
+        <article class="project" data-category="web" style="--p: #c393ef">
+          <span class="project-num" aria-hidden="true">01</span>
+          <div class="project-visual" data-reveal="left">
+            <div class="visual-stage" data-tilt="7">
+              <div class="browser">
+                <div class="browser-bar"><span></span><span></span><span></span><div class="url">emni-note · /compose</div></div>
+                <div class="browser-body mock-emni">
+                  <div class="m-card">
+                    <div class="m-title">A slow Sunday ✒️</div>
+                    <div class="m-line" style="--w: 94%"></div>
+                    <div class="m-line" style="--w: 80%"></div>
+                    <div class="m-line" style="--w: 88%"></div>
+                    <div class="m-line" style="--w: 55%"></div>
+                    <div class="m-thumbs"><i></i><i></i><i></i></div>
+                    <div><span class="m-btn">Post</span></div>
+                  </div>
+                  <div class="m-card">
+                    <div class="m-qhead">Waiting room <b>3</b></div>
+                    <div class="m-qitem sent"><span>Morning pages</span><em>✓ Sent</em></div>
+                    <div class="m-qitem sending"><span>Long read #12</span><em>Sending</em><span class="m-progress"></span></div>
+                    <div class="m-qitem"><span>Notes on rain</span><em>Queued</em></div>
+                    <div class="m-qitem"><span>Weekend list</span><em>Queued</em></div>
+                  </div>
+                </div>
+              </div>
+              <div class="float-card fc-tr"><i class="fa-solid fa-paper-plane plane"></i><span>Send desk<small>1 of 3 sent</small></span></div>
+              <div class="float-card fc-bl"><i class="fa-regular fa-bell"></i><span>New posts<small>live via SSE</small></span></div>
+            </div>
+          </div>
+          <div class="project-content" data-reveal="right">
+            <div class="project-meta"><span>01</span><span class="sep">/</span><span>Full-stack · Web</span></div>
+            <h2 class="project-title">Emni Note</h2>
+            <p class="project-tagline">A quiet desk for daily notes and long reads.</p>
+            <p class="project-desc">
+              Write slowly, line your notes up in a waiting room, and let them go out one by one, with care. Behind the calm
+              writing experience sits a serious backend: a queue-driven publishing pipeline, a moderation desk and live updates.
             </p>
-            <p><strong>Tech:</strong> Java, Swing</p>
+            <ul class="highlights">
+              <li><i class="fa-solid fa-layer-group"></i><span>Waiting-room publishing on <strong>BullMQ + Redis</strong> workers, with plain, retryable failure reasons</span></li>
+              <li><i class="fa-solid fa-shield-halved"></i><span>Moderation desk, edit locks, bans and a <strong>trusted-writer</strong> rule after 3 approved notes</span></li>
+              <li><i class="fa-solid fa-tower-broadcast"></i><span>Live announcement bell over <strong>SSE</strong>, Cloudinary image uploads and scheduled cron jobs</span></li>
+            </ul>
+            <div class="chip-list">
+              <span class="chip sm"><i class="devicon-nextjs-plain"></i>Next.js 16</span>
+              <span class="chip sm"><i class="devicon-react-original"></i>React 19</span>
+              <span class="chip sm"><i class="devicon-nestjs-plain"></i>NestJS 11</span>
+              <span class="chip sm"><i class="devicon-postgresql-plain"></i>PostgreSQL</span>
+              <span class="chip sm"><i class="devicon-redis-plain"></i>Redis</span>
+              <span class="chip sm"><i class="fa-solid fa-list-check"></i>BullMQ</span>
+              <span class="chip sm"><i class="fa-solid fa-database"></i>Drizzle ORM</span>
+              <span class="chip sm"><i class="devicon-typescript-plain"></i>TypeScript</span>
+            </div>
+            <div class="project-links">
+              <a class="btn btn-primary magnetic" href="https://github.com/Hasin-Ishrak/Emni-Note" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> View on GitHub</a>
+            </div>
           </div>
-        </section>
-        
-         <section class="common-section" id="achievements">
-          <div class="descriptions">
-            <h3><span class="purple">Portfolio</span></h3>
-            <p>A Portfolio of mine to showcase all of my skills and works.</p>
-            <p><strong>Tech:</strong> Javascript, HTML, CSS </p>
+        </article>
+
+        <!-- ================= 02 CARRY ME ================= -->
+        <article class="project flip" data-category="web" style="--p: #8fa8ff">
+          <span class="project-num" aria-hidden="true">02</span>
+          <div class="project-visual" data-reveal="right">
+            <div class="visual-stage" data-tilt="7">
+              <div class="browser">
+                <div class="browser-bar"><span></span><span></span><span></span><div class="url">carry-me · /admin/board</div></div>
+                <div class="browser-body">
+                  <div class="m-tabs"><span class="m-pill on">Active</span><span class="m-pill">Successful</span><span class="m-pill">Exceptions</span><span class="m-live">Updated 4s ago</span></div>
+                  <div class="m-row"><code>CL-2041</code><span>Gulshan 2</span><em class="st on">Assigned</em></div>
+                  <div class="m-row"><code>CL-2042</code><span>Dhanmondi</span><em class="st">Picked up</em></div>
+                  <div class="m-row"><code>CL-2043</code><span>Mirpur 10</span><em class="st">Approved</em></div>
+                  <div class="m-row"><code>CL-2044</code><span>Uttara</span><em class="st">Pending</em></div>
+                  <div class="m-route">
+                    <i class="fa-solid fa-warehouse pin"></i>
+                    <div class="track"><span class="rider"><i class="fa-solid fa-motorcycle"></i></span></div>
+                    <i class="fa-solid fa-location-dot pin"></i>
+                  </div>
+                </div>
+              </div>
+              <div class="float-card qr-card fc-tr"><div class="qr" data-qr="11"></div><small>Track CL-2041</small></div>
+              <div class="float-card fc-bl"><i class="fa-solid fa-stopwatch"></i><span>Rider offer<small>15:00 to accept</small></span></div>
+            </div>
           </div>
-        </section>
-        
-        <section class="common-section" id="achievements">
-          <div class="descriptions">
-            <h3><span class="purple">Meteor Blaster</span></h3>
-            <p>A Java-based shooting game.</p>
-            <p><strong>Tech:</strong> Java, Swing</p>
+          <div class="project-content" data-reveal="left">
+            <div class="project-meta"><span>02</span><span class="sep">/</span><span>Full-stack · Web</span></div>
+            <h2 class="project-title">Carry Me</h2>
+            <p class="project-tagline">Courier dispatch for Dhaka — from booking to doorstep.</p>
+            <p class="project-desc">
+              Merchants book parcels in bulk, dispatch approves and assigns riders, riders accept offers and complete deliveries,
+              and customers follow every step with a tracking number or a QR code.
+            </p>
+            <ul class="highlights">
+              <li><i class="fa-solid fa-table-columns"></i><span>Live dispatch board with <strong>zone-aware rider assignment</strong> and 15-minute offer countdowns</span></li>
+              <li><i class="fa-solid fa-qrcode"></i><span>Public parcel tracking with a status timeline and a <strong>shareable QR card</strong> — no login needed</span></li>
+              <li><i class="fa-solid fa-chart-line"></i><span>Rider earnings tiers, merchant analytics with PDF export, and <strong>BullMQ</strong> intake &amp; upload queues</span></li>
+            </ul>
+            <div class="chip-list">
+              <span class="chip sm"><i class="devicon-nextjs-plain"></i>Next.js</span>
+              <span class="chip sm"><i class="devicon-nestjs-plain"></i>NestJS</span>
+              <span class="chip sm"><i class="devicon-postgresql-plain"></i>PostgreSQL</span>
+              <span class="chip sm"><i class="fa-solid fa-database"></i>Drizzle ORM</span>
+              <span class="chip sm"><i class="devicon-redis-plain"></i>Redis</span>
+              <span class="chip sm"><i class="fa-solid fa-list-check"></i>BullMQ</span>
+              <span class="chip sm"><i class="devicon-tailwindcss-plain"></i>Tailwind</span>
+              <span class="chip sm"><i class="fa-solid fa-shapes"></i>Radix UI</span>
+              <span class="chip sm"><i class="fa-solid fa-chart-area"></i>Recharts</span>
+              <span class="chip sm"><i class="devicon-docker-plain"></i>Docker</span>
+            </div>
+            <div class="project-links">
+              <a class="btn btn-primary magnetic" href="https://github.com/Hasin-Ishrak/Carry-Me" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> View on GitHub</a>
+            </div>
           </div>
-        </section>
-        
-        <section class="common-section" id="achievements">
-          <div class="descriptions">
-      <h3><span class="purple">Calculator</span></h3>
-      <p>A desktop calculator application.</p>
-      <p><strong>Tech:</strong> Java, Swing</p>
-    </div>
-        
-        </section>
-        <section class="common-section" id="achievements">
-          <div class="descriptions">
-      <h3><span class="purple">Snake Game</span></h3>
-      <p>A classic Snake game implemented in C++.</p>
-      <p><strong>Tech:</strong> C++, SDL</p>
-    </div>
-  </section>
-        </section>
+        </article>
+
+        <!-- ================= 03 MOHOR ================= -->
+        <article class="project" data-category="web live" style="--p: #e3a3f5">
+          <span class="project-num" aria-hidden="true">03</span>
+          <div class="project-visual" data-reveal="left">
+            <div class="visual-stage" data-tilt="7">
+              <div class="browser">
+                <div class="browser-bar"><span></span><span></span><span></span><div class="url">mohor-fashion.vercel.app</div></div>
+                <div class="browser-body">
+                  <div class="m-shopbar">
+                    <span class="m-brand">Mohor</span>
+                    <div class="m-search"><i class="fa-solid fa-magnifying-glass"></i> Search products…</div>
+                    <span class="m-cart"><i class="fa-solid fa-bag-shopping"></i><em>2</em></span>
+                  </div>
+                  <div class="m-cats"><span class="m-pill on">All</span><span class="m-pill">Women</span><span class="m-pill">Men</span><span class="m-pill">New in</span></div>
+                  <div class="m-products">
+                    <div class="m-prod"><div class="img"></div><div class="m-line" style="--w: 80%"></div><b>৳ 2,450</b></div>
+                    <div class="m-prod"><div class="img"></div><div class="m-line" style="--w: 65%"></div><b>৳ 1,890</b></div>
+                    <div class="m-prod"><div class="img"></div><div class="m-line" style="--w: 75%"></div><b>৳ 3,200</b></div>
+                    <div class="m-prod"><div class="img"></div><div class="m-line" style="--w: 60%"></div><b>৳ 1,250</b></div>
+                  </div>
+                </div>
+              </div>
+              <div class="float-card fc-tr toast-anim"><i class="fa-solid fa-check"></i><span>Added to cart<small>stock-limited qty</small></span></div>
+              <div class="float-card fc-bl"><i class="fa-solid fa-gauge-high"></i><span>Admin KPIs<small>orders · inventory</small></span></div>
+            </div>
+          </div>
+          <div class="project-content" data-reveal="right">
+            <div class="project-meta">
+              <span>03</span><span class="sep">/</span><span>Frontend · E-commerce</span>
+              <span class="live-badge"><span class="pulse-dot"></span>Live</span>
+            </div>
+            <h2 class="project-title">Mohor</h2>
+            <p class="project-tagline">A full-stack fashion marketplace — storefront to admin panel.</p>
+            <span class="role-tag"><i class="fa-solid fa-user-gear"></i>Frontend Engineer · team project</span>
+            <p class="project-desc">
+              I built the complete Next.js 16 / React 19 frontend: a customer storefront and an admin panel split with App Router
+              route groups, with role-based protection on every admin route — polished with light/dark theming and Framer Motion.
+            </p>
+            <ul class="highlights">
+              <li><i class="fa-solid fa-bag-shopping"></i><span>Search &amp; category filters, image galleries, <strong>backend-synced cart</strong> and COD / transaction-ID checkout</span></li>
+              <li><i class="fa-solid fa-key"></i><span>Firebase <strong>phone-OTP</strong> sign-up, JWT sessions and an Axios interceptor that clears expired sessions</span></li>
+              <li><i class="fa-solid fa-screwdriver-wrench"></i><span>Admin tools: inventory CRUD with multi-image upload, <strong>optimistic order updates</strong>, audit logs and a KPI dashboard</span></li>
+            </ul>
+            <div class="chip-list">
+              <span class="chip sm"><i class="devicon-nextjs-plain"></i>Next.js 16</span>
+              <span class="chip sm"><i class="devicon-react-original"></i>React 19</span>
+              <span class="chip sm"><i class="devicon-tailwindcss-plain"></i>Tailwind CSS v4</span>
+              <span class="chip sm"><i class="devicon-zustand-plain"></i>Zustand</span>
+              <span class="chip sm"><i class="devicon-framermotion-original"></i>Framer Motion</span>
+              <span class="chip sm"><i class="fa-solid fa-circle-half-stroke"></i>next-themes</span>
+              <span class="chip sm"><i class="devicon-axios-plain"></i>Axios</span>
+              <span class="chip sm"><i class="devicon-firebase-plain"></i>Firebase Auth</span>
+            </div>
+            <div class="project-links">
+              <a class="btn btn-primary magnetic" href="https://mohor-fashion.vercel.app/" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live demo</a>
+              <a class="btn btn-outline magnetic" href="https://github.com/Ashraful-Alam-dev/Mohor" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ================= 04 POCKET KHOROCH ================= -->
+        <article class="project flip" data-category="mobile" style="--p: #a98bfa">
+          <span class="project-num" aria-hidden="true">04</span>
+          <div class="project-visual" data-reveal="right">
+            <div class="visual-stage" data-tilt="7">
+              <div class="phone">
+                <div class="phone-screen">
+                  <div class="m-muted">This month</div>
+                  <div class="m-balance">
+                    <small>Total spent</small>
+                    <b>৳ 8,350</b>
+                    <div class="m-goal"><i style="--w: 62%"></i></div>
+                    <small>Savings goal · 62%</small>
+                  </div>
+                  <div class="m-chart">
+                    <i style="--h: 45%"></i><i style="--h: 70%"></i><i style="--h: 35%"></i><i style="--h: 85%"></i><i style="--h: 55%"></i><i style="--h: 95%"></i><i style="--h: 60%"></i>
+                  </div>
+                  <div class="m-exp"><span><i class="fa-solid fa-utensils"></i>Food</span><code>150+200</code></div>
+                  <div class="m-exp"><span><i class="fa-solid fa-bus"></i>Transport</span><code>৳ 60</code></div>
+                  <div class="m-exp"><span><i class="fa-solid fa-bolt"></i>Bills</span><code>৳ 1,200</code></div>
+                </div>
+              </div>
+              <div class="float-card chat-card fc-tl">
+                <b><i class="fa-solid fa-wand-magic-sparkles"></i> Khoroch AI</b>
+                <span>"Ei mashe khabar e ৳2,100 khoroch hoise — budget er 70%."</span>
+              </div>
+              <div class="float-card fc-br"><i class="fa-solid fa-cloud-arrow-up"></i><span>Synced<small>offline-first · Hive</small></span></div>
+            </div>
+          </div>
+          <div class="project-content" data-reveal="left">
+            <div class="project-meta"><span>04</span><span class="sep">/</span><span>Mobile · Flutter</span></div>
+            <h2 class="project-title">Pocket Khoroch</h2>
+            <p class="project-tagline">An AI-powered expense tracker made for students.</p>
+            <p class="project-desc">
+              An offline-first finance app: every expense saves to Hive instantly and syncs to Firestore in the background with
+              auto-retry — so every taka is tracked, even without internet.
+            </p>
+            <ul class="highlights">
+              <li><i class="fa-solid fa-calculator"></i><span><strong>Math-expression input</strong> (150+200), analytics charts, a savings-goal calculator and bill reminders</span></li>
+              <li><i class="fa-solid fa-wand-magic-sparkles"></i><span><strong>“Khoroch AI”</strong> — a Gemini assistant that understands Banglish</span></li>
+              <li><i class="fa-solid fa-crown"></i><span>Freemium model with Pro-gate widgets and a <strong>BDApps carrier-billing</strong> backend</span></li>
+            </ul>
+            <div class="chip-list">
+              <span class="chip sm"><i class="devicon-flutter-plain"></i>Flutter</span>
+              <span class="chip sm"><i class="devicon-dart-plain"></i>Dart</span>
+              <span class="chip sm"><i class="devicon-firebase-plain"></i>Firebase</span>
+              <span class="chip sm"><i class="fa-solid fa-wand-magic-sparkles"></i>Gemini</span>
+              <span class="chip sm"><i class="fa-solid fa-box-archive"></i>Hive</span>
+              <span class="chip sm"><i class="fa-solid fa-sitemap"></i>Provider</span>
+              <span class="chip sm"><i class="fa-solid fa-route"></i>GoRouter</span>
+              <span class="chip sm"><i class="fa-solid fa-chart-pie"></i>fl_chart</span>
+              <span class="chip sm"><i class="devicon-php-plain"></i>PHP</span>
+            </div>
+            <div class="project-links">
+              <a class="btn btn-primary magnetic" href="https://github.com/Hasin-Ishrak/Pocket-Khoroch" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> View on GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ================= 05 BRAIN GAMES (QUIZ APP) ================= -->
+        <article class="project" data-category="mobile live" style="--p: #b9a6ff">
+          <span class="project-num" aria-hidden="true">05</span>
+          <div class="project-visual" data-reveal="left">
+            <div class="visual-stage" data-tilt="7">
+              <div class="phone">
+                <div class="phone-screen">
+                  <div class="m-qtop">
+                    <span>Q 7 / 10</span>
+                    <div class="m-timer">
+                      <svg viewBox="0 0 34 34" aria-hidden="true"><circle class="track" cx="17" cy="17" r="14" /><circle class="bar" cx="17" cy="17" r="14" /></svg>
+                      <b>12</b>
+                    </div>
+                    <span><i class="fa-solid fa-bolt"></i> 340</span>
+                  </div>
+                  <div class="m-question">Which data structure follows FIFO order?</div>
+                  <div class="m-opt">Stack</div>
+                  <div class="m-opt correct">Queue <i class="fa-solid fa-circle-check"></i></div>
+                  <div class="m-opt">Binary tree</div>
+                  <div class="m-opt">Hash map</div>
+                </div>
+              </div>
+              <div class="float-card fc-tr"><i class="fa-solid fa-wand-magic-sparkles"></i><span>AI quiz<small>generated by Gemini</small></span></div>
+              <div class="float-card leader fc-bl">
+                <b><i class="fa-solid fa-trophy"></i> Leaderboard</b>
+                <div class="leader-row"><span>1</span><i style="--w: 100px"></i></div>
+                <div class="leader-row"><span>2</span><i style="--w: 78px"></i></div>
+                <div class="leader-row"><span>3</span><i style="--w: 56px"></i></div>
+              </div>
+            </div>
+          </div>
+          <div class="project-content" data-reveal="right">
+            <div class="project-meta">
+              <span>05</span><span class="sep">/</span><span>Mobile · Flutter + AI</span>
+              <span class="live-badge"><span class="pulse-dot"></span>Live</span>
+            </div>
+            <h2 class="project-title">Brain Games <span class="repo">Quiz-App</span></h2>
+            <p class="project-tagline">An AI quiz platform with real carrier billing.</p>
+            <p class="project-desc">
+              A subscription-monetised quiz app with the BDApps carrier-billing API wired end to end — OTP subscribe, status,
+              unsubscribe and webhooks — running as a PHP service and a Dockerized async FastAPI service.
+            </p>
+            <ul class="highlights">
+              <li><i class="fa-solid fa-mobile-screen"></i><span>Flutter client with layered architecture, <strong>13 screens</strong>, Firebase &amp; Google sign-in and a global leaderboard</span></li>
+              <li><i class="fa-solid fa-wand-magic-sparkles"></i><span>Gemini features: <strong>AI-generated quizzes</strong>, JSON explanations and a streaming AI chat assistant</span></li>
+              <li><i class="fa-solid fa-bell"></i><span>Hive offline caching and <strong>FCM push</strong> notifications</span></li>
+            </ul>
+            <div class="chip-list">
+              <span class="chip sm"><i class="devicon-flutter-plain"></i>Flutter</span>
+              <span class="chip sm"><i class="devicon-dart-plain"></i>Dart</span>
+              <span class="chip sm"><i class="devicon-firebase-plain"></i>Firebase</span>
+              <span class="chip sm"><i class="fa-solid fa-wand-magic-sparkles"></i>Gemini</span>
+              <span class="chip sm"><i class="devicon-fastapi-plain"></i>FastAPI</span>
+              <span class="chip sm"><i class="devicon-php-plain"></i>PHP</span>
+              <span class="chip sm"><i class="devicon-docker-plain"></i>Docker</span>
+              <span class="chip sm"><i class="fa-solid fa-box-archive"></i>Hive</span>
+              <span class="chip sm"><i class="fa-solid fa-sitemap"></i>Provider</span>
+              <span class="chip sm"><i class="fa-solid fa-route"></i>GoRouter</span>
+            </div>
+            <div class="project-links">
+              <a class="btn btn-primary magnetic" href="https://bdappsdigitalapps.com/Hasin46/BrainGames.php" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live app</a>
+              <a class="btn btn-outline magnetic" href="https://github.com/Hasin-Ishrak/Quiz-App" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ================= 06 BANK MANAGEMENT SYSTEM ================= -->
+        <article class="project flip" data-category="web" style="--p: #7f9cf5">
+          <span class="project-num" aria-hidden="true">06</span>
+          <div class="project-visual" data-reveal="right">
+            <div class="visual-stage" data-tilt="7">
+              <div class="browser">
+                <div class="browser-bar"><span></span><span></span><span></span><div class="url">bank · /customer/dashboard</div></div>
+                <div class="browser-body">
+                  <div class="m-roles"><span class="m-pill on">Customer</span><span class="m-pill">Employee</span><span class="m-pill">Admin</span></div>
+                  <div class="m-balcard">
+                    <small>Available balance</small>
+                    <b>৳ 2,45,000.00</b>
+                    <span>•••• •••• 4021</span>
+                  </div>
+                  <div class="m-tx"><span><i class="fa-solid fa-arrow-down"></i>Deposit</span><em>+ 15,000.00</em></div>
+                  <div class="m-tx"><span><i class="fa-solid fa-arrow-right-arrow-left"></i>Transfer</span><em>− 4,500.00</em></div>
+                  <div class="m-sql"><i class="fa-solid fa-lock"></i>SELECT … FOR UPDATE<span>COMMIT ✓</span></div>
+                </div>
+              </div>
+              <div class="float-card fc-tr"><i class="fa-solid fa-shield-halved"></i><span>JWT + bcrypt<small>role middleware</small></span></div>
+              <div class="float-card fc-bl"><i class="fa-solid fa-hand-holding-dollar"></i><span>Loan approved<small>employee review</small></span></div>
+            </div>
+          </div>
+          <div class="project-content" data-reveal="left">
+            <div class="project-meta"><span>06</span><span class="sep">/</span><span>Full-stack · Web</span></div>
+            <h2 class="project-title">Bank Management System</h2>
+            <p class="project-tagline">Role-based digital banking with transaction-safe money movement.</p>
+            <p class="project-desc">
+              Three portals — Customer, Employee and Admin — on an Express.js REST backend (18 endpoints) and a 4-table MySQL
+              schema with foreign keys and DECIMAL(15,2) money columns.
+            </p>
+            <ul class="highlights">
+              <li><i class="fa-solid fa-lock"></i><span>Deposits, withdrawals and transfers in MySQL transactions with <strong>row-level locking</strong> — no double-spending</span></li>
+              <li><i class="fa-solid fa-user-shield"></i><span>bcrypt, JWT, reusable <strong>role-authorization middleware</strong> and ownership checks</span></li>
+              <li><i class="fa-solid fa-file-invoice-dollar"></i><span>Loan workflow (apply, approve / reject) and consolidated system reports</span></li>
+            </ul>
+            <div class="chip-list">
+              <span class="chip sm"><i class="devicon-nextjs-plain"></i>Next.js</span>
+              <span class="chip sm"><i class="devicon-react-original"></i>React</span>
+              <span class="chip sm"><i class="devicon-tailwindcss-plain"></i>Tailwind CSS</span>
+              <span class="chip sm"><i class="devicon-express-original"></i>Express.js</span>
+              <span class="chip sm"><i class="devicon-mysql-plain"></i>MySQL</span>
+              <span class="chip sm"><i class="fa-solid fa-key"></i>JWT</span>
+              <span class="chip sm"><i class="fa-solid fa-fingerprint"></i>bcrypt</span>
+            </div>
+            <div class="project-links">
+              <a class="btn btn-primary magnetic" href="https://github.com/Hasin-Ishrak/Bank-Management-System" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> View on GitHub</a>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ================= MORE PROJECTS ================= -->
+      <section class="section">
+        <div class="container">
+          <div class="section-head center" data-reveal>
+            <span class="eyebrow">Also on my desk</span>
+            <h2 class="section-title">More <span class="grad-text">projects</span></h2>
+          </div>
+          <div class="more-grid" data-stagger="0.08">
+            <a class="card spotlight lift mini-project" href="https://github.com/Hasin-Ishrak/MSA" target="_blank" rel="noopener">
+              <div class="top"><i class="fa-regular fa-folder-open folder"></i><i class="fa-brands fa-github"></i></div>
+              <h3>Mymensingh Student Association</h3>
+              <p>Website for the student association — frontend complete, more on the way.</p>
+              <span class="tag">ongoing · web</span>
+            </a>
+            <a class="card spotlight lift mini-project" href="https://github.com/Hasin-Ishrak/Chat-App" target="_blank" rel="noopener">
+              <div class="top"><i class="fa-regular fa-comments folder"></i><i class="fa-brands fa-github"></i></div>
+              <h3>Chat App</h3>
+              <p>Real-time messaging built on WebSockets.</p>
+              <span class="tag">websocket · real-time</span>
+            </a>
+            <a class="card spotlight lift mini-project" href="https://github.com/Hasin-Ishrak/Notes_management_app" target="_blank" rel="noopener">
+              <div class="top"><i class="fa-regular fa-note-sticky folder"></i><i class="fa-brands fa-github"></i></div>
+              <h3>Notes Management App</h3>
+              <p>Flutter + Cloud Firestore — full CRUD with real-time sync via reactive streams.</p>
+              <span class="tag">flutter · firestore</span>
+            </a>
+            <a class="card spotlight lift mini-project github-cta" href="https://github.com/Hasin-Ishrak" target="_blank" rel="noopener">
+              <i class="fa-brands fa-github"></i>
+              <h3>See everything on GitHub</h3>
+              <span class="tag">@Hasin-Ishrak →</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="cta" data-reveal="zoom">
+            <span class="eyebrow">Like what you see?</span>
+            <h2 class="section-title">Let's build the <span class="grad-text">next one together.</span></h2>
+            <p>Open to internships, collaborations and interesting problems.</p>
+            <div class="cta-actions">
+              <a href="contact.html" class="btn btn-primary magnetic">Get in touch <i class="fa-solid fa-arrow-right"></i></a>
+              <a href="assets/Hasin_Ishrak_CV.pdf" target="_blank" rel="noopener" class="btn btn-outline magnetic" data-cv-open><i class="fa-regular fa-eye"></i> Preview CV</a>
+            </div>
+          </div>
+        </div>
       </section>
     </main>
+
     <footer class="site-footer">
-        <div class="footer-content">
-          <p class="footer-name">Hasin Ishrak</p>
-          <hr />
-          <p class="footer-note">© <span id="year"></span> All rights reserved</p>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="index.html" class="logo" aria-label="Hasin Ishrak — home">
+              <span class="logo-mark">HI</span>
+              <span class="logo-text">Hasin Ishrak<small>// software engineer</small></span>
+            </a>
+            <p>Frontend-focused full-stack engineer and competitive programmer from Bangladesh, building thoughtful products for web and mobile.</p>
+            <div class="footer-socials">
+              <a class="social" href="https://github.com/Hasin-Ishrak" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+              <a class="social" href="https://www.linkedin.com/in/-hasin-ishrak-/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a class="social" href="https://codeforces.com/profile/Hasin_Ishrak" target="_blank" rel="noopener" aria-label="Codeforces"><span class="si" style="--icon: url('https://cdn.simpleicons.org/codeforces')"></span></a>
+              <a class="social" href="https://leetcode.com/u/ishrak0hasin/" target="_blank" rel="noopener" aria-label="LeetCode"><span class="si" style="--icon: url('https://cdn.simpleicons.org/leetcode')"></span></a>
+              <a class="social" href="https://www.facebook.com/hasin.ishrak.723459" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+              <a class="social" href="https://www.instagram.com/_hasin_ishrak_/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Navigate</h4>
+            <ul>
+              <li><a href="index.html"><i class="fa-solid fa-angle-right"></i>Home</a></li>
+              <li><a href="projects.html"><i class="fa-solid fa-angle-right"></i>Projects</a></li>
+              <li><a href="about.html"><i class="fa-solid fa-angle-right"></i>About</a></li>
+              <li><a href="contact.html"><i class="fa-solid fa-angle-right"></i>Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contact</h4>
+            <ul>
+              <li><a href="mailto:ishrakhasin758@gmail.com"><i class="fa-solid fa-envelope"></i>ishrakhasin758@gmail.com</a></li>
+              <li><a href="tel:+8801799294444"><i class="fa-solid fa-phone"></i>+880 1799-294444</a></li>
+              <li><span><i class="fa-solid fa-location-dot"></i>Dhaka, Bangladesh</span></li>
+            </ul>
+          </div>
         </div>
-      </footer>
+        <div class="footer-bottom">
+          <span>© <span data-year>2026</span> Hasin Ishrak. All rights reserved.</span>
+          <span>Designed &amp; built with <span class="heart">♥</span> using HTML, CSS &amp; JavaScript</span>
+        </div>
+      </div>
+    </footer>
+
+    <button class="to-top" type="button" aria-label="Back to top">
+      <svg viewBox="0 0 52 52" aria-hidden="true"><circle class="ring-track" cx="26" cy="26" r="23" /><circle class="ring-bar" cx="26" cy="26" r="23" /></svg>
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
     <script src="main.js"></script>
   </body>
 </html>

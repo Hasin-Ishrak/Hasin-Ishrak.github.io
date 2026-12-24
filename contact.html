@@ -3,95 +3,207 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Contacts - Hasin Ishrak</title>
+    <title>Contact — Hasin Ishrak</title>
+    <meta name="description" content="Get in touch with Hasin Ishrak — email, phone, LinkedIn, GitHub and competitive programming profiles." />
+    <meta name="author" content="Hasin Ishrak" />
+    <meta name="theme-color" content="#030a24" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Contact — Hasin Ishrak" />
+    <meta property="og:description" content="Have a project, an internship or just want to talk algorithms? Get in touch." />
+    <meta property="og:image" content="https://hasin-ishrak.github.io/assets/hasin.png" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add("js");
+        try {
+          if (localStorage.getItem("theme") === "light") d.classList.add("light");
+          if (!sessionStorage.getItem("hi-visited")) d.classList.add("first-visit", "preloading");
+        } catch (e) {}
+        setTimeout(function () {
+          if (!window.__hiReady) d.classList.remove("js", "preloading");
+        }, 4000);
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/devicon.min.css" />
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body>
-    <header>
-      <nav>
-        <div class="left">Hasin's Portfolio</div>
-        <div class="right">
-          <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="projects.html">Projects</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="contact.html">Contact Me</a></li>
-            <li> <button id="themeToggle" class="theme-btn">🌙</button></li>
-          </ul>
+  <body data-page="contact">
+    <div class="preloader" aria-hidden="true">
+      <div class="preloader-inner">
+        <div class="preloader-mark">HI</div>
+        <div class="preloader-bar"><i></i></div>
+        <div class="preloader-text">Loading portfolio</div>
+      </div>
+    </div>
+    <div class="bg-scene" aria-hidden="true">
+      <div class="bg-grid"></div>
+      <span class="blob b1"></span>
+      <span class="blob b2"></span>
+      <span class="blob b3"></span>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <nav class="container nav" aria-label="Main">
+        <a href="index.html" class="logo" aria-label="Hasin Ishrak — home">
+          <span class="logo-mark">HI</span>
+          <span class="logo-text">Hasin Ishrak<small>// software engineer</small></span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html" data-page="home"><i class="fa-solid fa-house"></i>Home</a></li>
+          <li><a href="projects.html" data-page="projects"><i class="fa-solid fa-layer-group"></i>Projects</a></li>
+          <li><a href="about.html" data-page="about"><i class="fa-solid fa-user"></i>About</a></li>
+          <li><a href="contact.html" data-page="contact"><i class="fa-solid fa-paper-plane"></i>Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a href="assets/Hasin_Ishrak_CV.pdf" target="_blank" rel="noopener" class="btn btn-sm btn-outline nav-cv" data-cv-open aria-label="Preview CV">
+            <i class="fa-regular fa-file-lines"></i><span>CV</span>
+          </a>
+          <button id="themeToggle" class="icon-btn theme-toggle" type="button" aria-label="Switch to light mode">
+            <i class="fa-solid fa-moon"></i><i class="fa-solid fa-sun"></i>
+          </button>
+          <button class="icon-btn menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+            <span></span><span></span><span></span>
+          </button>
         </div>
       </nav>
     </header>
+
     <main>
-      <section class="common-section">
-        <span class="grey">Get In Touch</span>
-        <h2>Contact Me</h2>
-        <div class="contact-row">
-          <a
-            href="https://www.facebook.com/hasin.ishrak.723459"
-            target="_blank"
-            class="contact-box"
-          >
-            <i class="fa-brands fa-facebook-f"></i>
-            <p>Facebook</p>
-          </a>
-          <a
-            href="https://www.instagram.com/_hasin_ishrak_?igsh=MXVhOXF2dnVkNmRuaQ%3D%3D"
-            target="_blank"
-            class="contact-box"
-          >
-            <i class="fa-brands fa-instagram"></i>
-            <p>Instagram</p>
-          </a>
-          <a
-            href="https://www.linkedin.com/in/hasin-ishrak-905396289/"
-            target="_blank"
-            class="contact-box"
-          >
-            <i class="fa-brands fa-linkedin-in"></i>
-            <p>LinkedIn</p>
-          </a>
-          <a
-            href="https://github.com/Hasin-Ishrak"
-            target="_blank"
-            class="contact-box"
-          >
-            <i class="fa-brands fa-github"></i>
-            <p>GitHub</p>
-          </a>
+      <section class="page-hero">
+        <div class="container">
+          <span class="terminal-path"><b>hasin@portfolio</b>:~/contact$ ./say-hello.sh <span class="caret"></span></span>
+          <h1>Let's build something <span class="grad-text">great together</span></h1>
+          <p class="lead">Have a project, an internship or just want to talk algorithms? My inbox is always open — I'll get back to you as soon as I can.</p>
         </div>
       </section>
-      <section class="common-section">
-        <div class="descriptions contact-details">
-          <div class="contact-item">
-            <i class="fa-solid fa-envelope"></i>
-            <a href="mailto:2022831046@student.sust.edu">
-              <span class="purple">2022831046@student.sust.edu</span>
-            </a>
+
+      <section class="section" style="padding-top: 40px">
+        <div class="container contact-grid">
+          <div class="contact-methods" data-stagger="0.08">
+            <div class="card spotlight method">
+              <span class="method-icon"><i class="fa-solid fa-envelope"></i></span>
+              <div>
+                <small>Email</small>
+                <a href="mailto:ishrakhasin758@gmail.com">ishrakhasin758@gmail.com</a>
+              </div>
+              <button class="icon-btn copy-btn" type="button" data-copy="ishrakhasin758@gmail.com" aria-label="Copy email address">
+                <i class="fa-regular fa-copy"></i>
+              </button>
+            </div>
+            <div class="card spotlight method">
+              <span class="method-icon"><i class="fa-solid fa-phone"></i></span>
+              <div>
+                <small>Phone</small>
+                <a href="tel:+8801799294444">+880 1799-294444</a>
+              </div>
+            </div>
+            <div class="card spotlight method">
+              <span class="method-icon"><i class="fa-solid fa-location-dot"></i></span>
+              <div>
+                <small>Location</small>
+                <span class="value">Dhaka, Bangladesh</span>
+              </div>
+            </div>
+            <div class="card spotlight socials-card">
+              <h3>Find me online</h3>
+              <div class="socials-grid">
+                <a class="social-tile" href="https://github.com/Hasin-Ishrak" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i>GitHub</a>
+                <a class="social-tile" href="https://www.linkedin.com/in/-hasin-ishrak-/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i>LinkedIn</a>
+                <a class="social-tile" href="https://codeforces.com/profile/Hasin_Ishrak" target="_blank" rel="noopener"><span class="si" style="--icon: url('https://cdn.simpleicons.org/codeforces')"></span>Codeforces</a>
+                <a class="social-tile" href="https://leetcode.com/u/ishrak0hasin/" target="_blank" rel="noopener"><span class="si" style="--icon: url('https://cdn.simpleicons.org/leetcode')"></span>LeetCode</a>
+                <a class="social-tile" href="https://www.facebook.com/hasin.ishrak.723459" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f"></i>Facebook</a>
+                <a class="social-tile" href="https://www.instagram.com/_hasin_ishrak_/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i>Instagram</a>
+              </div>
+            </div>
           </div>
-          <div class="contact-item">
-            <i class="fa-solid fa-phone"></i>
-            <span class="purple">01799294444</span>
+
+          <div class="card form-card" data-reveal="right">
+            <h2>Send a message</h2>
+            <p>Fill this in and your email app will open with everything ready to send.</p>
+            <form id="contactForm" novalidate>
+              <div class="form-row">
+                <div class="field">
+                  <input type="text" id="name" name="name" placeholder=" " required autocomplete="name" />
+                  <label for="name">Your name</label>
+                </div>
+                <div class="field">
+                  <input type="email" id="email" name="email" placeholder=" " required autocomplete="email" />
+                  <label for="email">Your email</label>
+                </div>
+              </div>
+              <div class="field">
+                <input type="text" id="subject" name="subject" placeholder=" " />
+                <label for="subject">Subject (optional)</label>
+              </div>
+              <div class="field">
+                <textarea id="message" name="message" placeholder=" " required></textarea>
+                <label for="message">Your message</label>
+              </div>
+              <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Send message</button>
+              <p class="form-note"><i class="fa-solid fa-circle-info"></i> Opens your default email app — nothing is stored on this site.</p>
+            </form>
           </div>
         </div>
       </section>
     </main>
+
     <footer class="site-footer">
-      <div class="footer-content">
-        <p class="footer-name">Hasin Ishrak</p>
-        <hr />
-        <p class="footer-note">© <span id="year"></span> All rights reserved</p>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="index.html" class="logo" aria-label="Hasin Ishrak — home">
+              <span class="logo-mark">HI</span>
+              <span class="logo-text">Hasin Ishrak<small>// software engineer</small></span>
+            </a>
+            <p>Frontend-focused full-stack engineer and competitive programmer from Bangladesh, building thoughtful products for web and mobile.</p>
+            <div class="footer-socials">
+              <a class="social" href="https://github.com/Hasin-Ishrak" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+              <a class="social" href="https://www.linkedin.com/in/-hasin-ishrak-/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a class="social" href="https://codeforces.com/profile/Hasin_Ishrak" target="_blank" rel="noopener" aria-label="Codeforces"><span class="si" style="--icon: url('https://cdn.simpleicons.org/codeforces')"></span></a>
+              <a class="social" href="https://leetcode.com/u/ishrak0hasin/" target="_blank" rel="noopener" aria-label="LeetCode"><span class="si" style="--icon: url('https://cdn.simpleicons.org/leetcode')"></span></a>
+              <a class="social" href="https://www.facebook.com/hasin.ishrak.723459" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+              <a class="social" href="https://www.instagram.com/_hasin_ishrak_/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Navigate</h4>
+            <ul>
+              <li><a href="index.html"><i class="fa-solid fa-angle-right"></i>Home</a></li>
+              <li><a href="projects.html"><i class="fa-solid fa-angle-right"></i>Projects</a></li>
+              <li><a href="about.html"><i class="fa-solid fa-angle-right"></i>About</a></li>
+              <li><a href="contact.html"><i class="fa-solid fa-angle-right"></i>Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contact</h4>
+            <ul>
+              <li><a href="mailto:ishrakhasin758@gmail.com"><i class="fa-solid fa-envelope"></i>ishrakhasin758@gmail.com</a></li>
+              <li><a href="tel:+8801799294444"><i class="fa-solid fa-phone"></i>+880 1799-294444</a></li>
+              <li><span><i class="fa-solid fa-location-dot"></i>Dhaka, Bangladesh</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© <span data-year>2026</span> Hasin Ishrak. All rights reserved.</span>
+          <span>Designed &amp; built with <span class="heart">♥</span> using HTML, CSS &amp; JavaScript</span>
+        </div>
       </div>
     </footer>
+
+    <button class="to-top" type="button" aria-label="Back to top">
+      <svg viewBox="0 0 52 52" aria-hidden="true"><circle class="ring-track" cx="26" cy="26" r="23" /><circle class="ring-bar" cx="26" cy="26" r="23" /></svg>
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
     <script src="main.js"></script>
   </body>
 </html>
