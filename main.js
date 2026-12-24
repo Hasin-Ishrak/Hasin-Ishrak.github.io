@@ -9,7 +9,6 @@
   const $ = (sel, el = document) => el.querySelector(sel);
   const $$ = (sel, el = document) => Array.from(el.querySelectorAll(sel));
   const root = document.documentElement;
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   const CV_URL = "assets/Hasin_Ishrak_CV.pdf";
@@ -66,7 +65,7 @@
     applyTheme(root.classList.contains("light"));
     themeBtn.addEventListener("click", () => {
       const next = !root.classList.contains("light");
-      if (!document.startViewTransition || reduceMotion) {
+      if (!document.startViewTransition) {
         applyTheme(next);
         return;
       }
@@ -153,7 +152,7 @@
   onScroll();
 
   if (toTop) {
-    toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }));
+    toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
   }
 
   /* ---------- Split text into animated characters ---------- */
@@ -188,7 +187,7 @@
 
   /* ---------- Reveal on scroll ---------- */
   const revealEls = $$("[data-reveal]");
-  if ("IntersectionObserver" in window && !reduceMotion) {
+  if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -213,10 +212,6 @@
   };
   const runCounter = (el) => {
     const target = parseFloat(el.dataset.count);
-    if (reduceMotion) {
-      formatCount(el, target);
-      return;
-    }
     const duration = 1900;
     const t0 = performance.now();
     const step = (now) => {
@@ -227,7 +222,7 @@
     };
     requestAnimationFrame(step);
   };
-  if ("IntersectionObserver" in window && !reduceMotion) {
+  if ("IntersectionObserver" in window) {
     counters.forEach((el) => formatCount(el, 0));
     const cio = new IntersectionObserver(
       (entries) => {
@@ -246,13 +241,13 @@
   const typedEl = $("#typed");
   if (typedEl) {
     const roles = [
-      "Frontend-focused Full-Stack Engineer",
+      "Full-Stack Developer",
       "Next.js & React Developer",
       "Flutter App Developer",
       "Competitive Programmer",
       "Problem Solver",
     ];
-    if (window.Typed && !reduceMotion) {
+    if (window.Typed) {
       // eslint-disable-next-line no-new
       new window.Typed("#typed", {
         strings: roles,
@@ -280,7 +275,7 @@
 
   /* ---------- Particle constellation (hero) ---------- */
   const canvas = $("#particles");
-  if (canvas && canvas.getContext && !reduceMotion) {
+  if (canvas && canvas.getContext) {
     const ctx = canvas.getContext("2d");
     const host = canvas.parentElement;
     const LINK = 130;
@@ -374,7 +369,7 @@
   }
 
   /* ---------- Pointer effects (desktop only) ---------- */
-  if (finePointer && !reduceMotion) {
+  if (finePointer) {
     // Soft glow that follows the cursor
     const glow = document.createElement("div");
     glow.className = "cursor-glow";
@@ -649,25 +644,23 @@
   });
 
   /* ---------- Smooth page transitions between the 4 pages ---------- */
-  if (!reduceMotion) {
-    document.addEventListener("click", (e) => {
-      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      const a = e.target.closest("a[href]");
-      if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
-      const url = new URL(a.href, window.location.href);
-      if (url.origin !== window.location.origin) return;
-      if (!/(\.html|\/)$/.test(url.pathname)) return;
-      if (url.pathname === window.location.pathname) return;
-      e.preventDefault();
-      document.body.classList.add("is-leaving");
-      setTimeout(() => {
-        window.location.href = url.href;
-      }, 260);
-    });
-    window.addEventListener("pageshow", (e) => {
-      if (e.persisted) document.body.classList.remove("is-leaving");
-    });
-  }
+  document.addEventListener("click", (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest("a[href]");
+    if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
+    const url = new URL(a.href, window.location.href);
+    if (url.origin !== window.location.origin) return;
+    if (!/(\.html|\/)$/.test(url.pathname)) return;
+    if (url.pathname === window.location.pathname) return;
+    e.preventDefault();
+    document.body.classList.add("is-leaving");
+    setTimeout(() => {
+      window.location.href = url.href;
+    }, 260);
+  });
+  window.addEventListener("pageshow", (e) => {
+    if (e.persisted) document.body.classList.remove("is-leaving");
+  });
 
   /* ---------- Footer year ---------- */
   $$("[data-year]").forEach((el) => {
