@@ -544,7 +544,7 @@
       const name = String(data.get("name") || "").trim();
       const from = String(data.get("email") || "").trim();
       const subject = String(data.get("subject") || "").trim() || `Hello from ${name}`;
-      const body = `${String(data.get("message") || "").trim()}\n\n— ${name} (${from})`;
+      const body = `${String(data.get("message") || "").trim()}\n\n${name}\n${from}`;
       window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       toast("Opening your email app…", "fa-paper-plane");
     });
@@ -561,14 +561,14 @@
     modal.id = "cvModal";
     modal.setAttribute("role", "dialog");
     modal.setAttribute("aria-modal", "true");
-    modal.setAttribute("aria-label", "Hasin Ishrak — CV preview");
+    modal.setAttribute("aria-label", "Hasin Ishrak CV preview");
     modal.innerHTML = `
       <div class="modal-backdrop" data-close></div>
       <div class="modal-dialog">
         <div class="modal-head">
           <div class="modal-title">
             <i class="fa-regular fa-file-lines"></i>
-            <div><b>Hasin Ishrak — CV</b><small>Software Engineering · SUST</small></div>
+            <div><b>Hasin Ishrak's CV</b><small>Software Engineering · SUST</small></div>
           </div>
           <div class="modal-actions">
             <a class="btn btn-sm btn-outline" href="${CV_URL}" target="_blank" rel="noopener">
