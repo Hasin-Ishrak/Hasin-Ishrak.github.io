@@ -118,6 +118,7 @@
   const RING = 144.5; // 2 * PI * 23
   const timeline = $(".timeline");
   const timelineFill = timeline ? $(".timeline-fill", timeline) : null;
+  const scrollCue = $(".scroll-cue");
   let ticking = false;
 
   const onScroll = () => {
@@ -125,6 +126,7 @@
     const max = document.documentElement.scrollHeight - window.innerHeight;
     const p = max > 0 ? Math.min(1, y / max) : 0;
     if (header) header.classList.toggle("scrolled", y > 20);
+    if (scrollCue) scrollCue.classList.toggle("is-hidden", y > 80);
     if (progressBar) progressBar.style.transform = `scaleX(${p})`;
     if (toTop) {
       toTop.classList.toggle("show", y > 600);

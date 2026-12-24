@@ -1145,7 +1145,7 @@ html.js .animate-chips.in .chip {
   min-height: 100vh;
   display: flex;
   align-items: center;
-  padding: 140px 0 120px;
+  padding: 140px 0 90px;
 }
 #highlights {
   scroll-margin-top: 70px;
@@ -1492,26 +1492,22 @@ html.light .portrait-bg {
   }
 }
 
-/* ---------- Scroll cue ---------- */
+/* ---------- Scroll cue (pinned to the bottom of the first screen) ---------- */
 .scroll-cue {
-  position: absolute;
+  position: fixed;
   left: 50%;
-  bottom: 22px;
+  bottom: 24px;
   translate: -50% 0;
-  z-index: 2;
+  z-index: 40;
   display: grid;
-  justify-items: center;
-  gap: 9px;
-  font-family: var(--mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.32em;
-  text-transform: lowercase;
-  color: var(--muted);
-  animation: fadeUp 1s var(--ease) 1.8s both;
-  transition: color 0.25s;
+  place-items: center;
+  padding: 6px;
+  transition: opacity 0.45s ease, transform 0.45s var(--ease);
 }
-.scroll-cue:hover {
-  color: var(--accent);
+.scroll-cue.is-hidden {
+  opacity: 0;
+  transform: translateY(18px);
+  pointer-events: none;
 }
 .scroll-cue .mouse {
   position: relative;
@@ -1519,9 +1515,21 @@ html.light .portrait-bg {
   height: 42px;
   border-radius: 16px;
   border: 1.5px solid var(--border-strong);
-  background: var(--chip-bg);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   box-shadow: 0 0 22px -6px var(--glow), inset 0 0 12px -6px var(--glow);
+  animation: fadeUp 1s var(--ease) 1.8s both, mouse-bob 2.6s ease-in-out 2.8s infinite;
   transition: border-color 0.25s, box-shadow 0.25s;
+}
+.scroll-cue .mouse::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 22px;
+  border: 1px solid var(--accent);
+  opacity: 0;
+  animation: mouse-halo 2.6s ease-out 2.8s infinite;
 }
 .scroll-cue:hover .mouse {
   border-color: var(--accent);
@@ -1539,14 +1547,6 @@ html.light .portrait-bg {
   box-shadow: 0 0 8px var(--accent);
   animation: wheel 1.8s ease-in-out infinite;
 }
-.scroll-cue .scroll-line {
-  width: 1.5px;
-  height: 26px;
-  border-radius: 2px;
-  background: linear-gradient(var(--accent), transparent);
-  transform-origin: top;
-  animation: line-drip 1.8s ease-in-out infinite;
-}
 @keyframes wheel {
   0% {
     opacity: 0;
@@ -1560,25 +1560,27 @@ html.light .portrait-bg {
     transform: translateY(13px);
   }
 }
-@keyframes line-drip {
-  0% {
-    transform: scaleY(0);
-    opacity: 0;
-  }
-  35% {
-    opacity: 1;
-  }
-  65% {
-    transform: scaleY(1);
-    opacity: 1;
-  }
+@keyframes mouse-bob {
+  0%,
   100% {
-    transform: scaleY(1) translateY(10px);
-    opacity: 0;
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 6px;
   }
 }
-@media (max-height: 760px) {
-  .scroll-cue .scroll-line {
+@keyframes mouse-halo {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+}
+@media (max-height: 520px) {
+  .scroll-cue {
     display: none;
   }
 }
